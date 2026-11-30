@@ -1,17 +1,11 @@
 package com.kattensvaern.controller;
 
+import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.service.BrowseCatsService;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -37,67 +31,84 @@ public class BrowseCatsController {
    }
 
 
+   // we are returning a ResponseEntity back as HTTP
     @PostMapping("/api/cats")
-    public void createCat(@RequestBody Cat cat) {
-        try {
-            if (cat == null ||
-                    cat.getName() == null || cat.getName().isBlank() ||
-                    cat.getBirthday() == null ||
-                    cat.getGender() == null ||
-                    cat.getCatType() == null ||
-                    cat.getLocatedIn() == null ||
-                    cat.getAvailability() == null) {
+    public ResponseEntity<?> createCat(@RequestBody Cat cat) {
 
-                System.out.println("ERROR: Invalid cat information");
-                return;
-            }
+        if (cat == null ||
+                cat.getName() == null || cat.getName().isBlank() ||
+                cat.getBirthday() == null ||
+                cat.getGender() == null ||
+                cat.getCatType() == null ||
+                cat.getDescription() == null ||
+                cat.getDescription().isBlank() ||
+                cat.getLocatedIn() == null ||
+                cat.getAvailability() == null) {
+
+            // Bad request sends back 400 Bad request since its the client that supplied wrong info
+            return ResponseEntity.badRequest().body("Invalid cat information");
+        }
+
+        try {
 
             browseCatsService.createCat(cat);
+            // return a successful 201 CREATED back as HTTP
+            return ResponseEntity.status(HttpStatus.CREATED).body("Cat created");
 
-        } catch (Exception e) {
-            System.out.println("ERROR: Failed to create cat");
-            e.printStackTrace();
+        } catch (CatCrudException e) {
+            // return internal server error since something wrong happened inside the server
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
+
     }
 
     @PutMapping("/api/cats/{id}")
-    public void updateCat(@PathVariable int id, @RequestBody Cat cat) {
-        try {
-            if (id <= 0 ||
-                    cat == null ||
-                    cat.getName() == null || cat.getName().isBlank() ||
-                    cat.getBirthday() == null ||
-                    cat.getGender() == null ||
-                    cat.getCatType() == null ||
-                    cat.getLocatedIn() == null ||
-                    cat.getAvailability() == null) {
+    public ResponseEntity<?> updateCat(@PathVariable int id, @RequestBody Cat cat) {
 
-                System.out.println("ERROR: Invalid cat information");
-                return;
-            }
+
+        if (id <= 0 ||
+                cat == null ||
+                cat.getName() == null || cat.getName().isBlank() ||
+                cat.getBirthday() == null ||
+                cat.getGender() == null ||
+                cat.getCatType() == null ||
+                cat.getLocatedIn() == null ||
+                cat.getDescription() == null ||
+                cat.getDescription().isBlank() ||
+                cat.getAvailability() == null) {
+
+            return ResponseEntity.badRequest().body("Invalid cat information");
+        }
+
+        try {
 
             cat.setId(id);
             browseCatsService.updateCat(cat);
+            // No fancy updated so just return 200 ok
+            return ResponseEntity.ok().body("Cat updated");
 
-        } catch (Exception e) {
-            System.out.println("ERROR: Failed to update cat");
-            e.printStackTrace();
+
+        } catch (CatCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+
         }
     }
 
     @DeleteMapping("/api/cats/{id}")
-    public void deleteCat(@PathVariable int id) {
+    public ResponseEntity<?> deleteCat(@PathVariable int id) {
+
+        if (id <= 0) {
+            return ResponseEntity.badRequest().body("Invalid cat ID: " + id);
+        }
+
         try {
-            if (id <= 0) {
-                System.out.println("ERROR: Invalid cat ID");
-                return;
-            }
 
             browseCatsService.deleteCat(id);
+            return ResponseEntity.ok().body("Cat deleted");
 
-        } catch (Exception e) {
-            System.out.println("ERROR: Failed to delete cat");
-            e.printStackTrace();
+
+        } catch (CatCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 

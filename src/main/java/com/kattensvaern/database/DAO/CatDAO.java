@@ -1,5 +1,6 @@
 package com.kattensvaern.database.DAO;
 
+import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.database.models.enums.*;
 import org.springframework.stereotype.Repository;
@@ -73,10 +74,10 @@ public class CatDAO {
    }
 
 
-   public void CreateCat(Cat cat){
+   public void CreateCat(Cat cat) throws CatCrudException {
         String sql = "INSERT INTO cats (name, birthday, gender, cat_type, located_in, description, availability) VALUES(?, ?, ?, ?, ?, ?, ?)";
 
-       try(Connection conn = dataSource.getConnection();
+       try (Connection conn = dataSource.getConnection();
            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
 
@@ -89,11 +90,15 @@ public class CatDAO {
                stmt.setString(6, cat.getDescription());
                stmt.setObject(7, cat.getAvailability());
 
-               stmt.executeUpdate();
+           int rowsAffected = stmt.executeUpdate();
+
+           if (rowsAffected == 0) {
+               throw new CatCrudException("failed to create cat");
+           }
 
        } catch (SQLException e){
-           System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");   //temporary
-           throw new RuntimeException(e);
+           System.out.println(e.getMessage());
+           throw new CatCrudException("failed to create cat");
        }
    };
 
@@ -102,7 +107,7 @@ public class CatDAO {
 
 
 
-    public void DeleteCat(int id){
+    public void DeleteCat(int id) throws CatCrudException{
         String sql = "DELETE FROM cats WHERE cat_id = ?";
 
         try(Connection conn = dataSource.getConnection();
@@ -113,11 +118,15 @@ public class CatDAO {
             stmt.setInt(1, id);
 
 
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new CatCrudException("failed to delete cat");
+            }
 
         } catch (SQLException e){
-            System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");   //temporary
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new CatCrudException("failed to delete cat");
         }
 
 
@@ -126,7 +135,7 @@ public class CatDAO {
 
 
 
-    public void UpdateCat(Cat cat){
+    public void UpdateCat(Cat cat) throws CatCrudException{
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
         try(Connection conn = dataSource.getConnection();
@@ -143,11 +152,15 @@ public class CatDAO {
             stmt.setObject(7, cat.getAvailability());
             stmt.setInt(8, cat.getId());
 
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new CatCrudException("failed to update cat");
+            }
 
         } catch (SQLException e){
-            System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");   //temporary
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new CatCrudException("failed to update cat");
         }
 
     };

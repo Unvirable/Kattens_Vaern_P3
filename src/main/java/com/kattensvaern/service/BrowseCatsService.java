@@ -1,5 +1,6 @@
 package com.kattensvaern.service;
 
+import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.DAO.CatDAO;
 import com.kattensvaern.database.models.Cat;
 import org.springframework.stereotype.Service;
@@ -22,15 +23,15 @@ public class BrowseCatsService {
         return catDAO.findCatById(id);
     }
 
-    public void createCat(Cat cat) {
+    public void createCat(Cat cat) throws CatCrudException {
         catDAO.CreateCat(cat);
     }
 
-    public void updateCat(Cat cat) {
+    public void updateCat(Cat cat) throws CatCrudException  {
         catDAO.UpdateCat(cat);
     }
 
-    public void deleteCat(int id) {
+    public void deleteCat(int id) throws CatCrudException  {
         catDAO.DeleteCat(id);
     }
 

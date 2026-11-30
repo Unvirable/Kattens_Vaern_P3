@@ -1,5 +1,6 @@
 package com.kattensvaern.controller;
 
+import com.kattensvaern.customExceptions.NewsCrudException;
 import com.kattensvaern.database.models.NewsArticle;
 import com.kattensvaern.service.NewsService;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -32,74 +34,92 @@ public class NewsController {
 
 
     @GetMapping("/api/news/{id}")
-    public NewsArticle findNewsById(@PathVariable int id) {
+    public ResponseEntity<?> findNewsById(@PathVariable int id) {
+
+        if (id <= 0) {
+            return ResponseEntity.badRequest().body("Invalid news information");
+        }
+
         try {
-            if (id <= 0) {
-                System.out.println("ERROR: Invalid news ID");
-                return null;
-            }
+            //return ok message + the article we want
+            NewsArticle article = newsService.findNewsById(id);
 
-            return newsService.findNewsById(id);
+            if (article == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");            }
 
-        } catch (Exception e) {
-            System.out.println("ERROR: Failed to find news article");
-            e.printStackTrace();
-            return null;
+            return ResponseEntity.ok(article);
+
+        } catch (NewsCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 
     @PostMapping("/api/news")
-    public void createNews(@RequestBody NewsArticle article) {
+    public ResponseEntity<?> createNews(@RequestBody NewsArticle article) {
+
+        if (article == null ||
+                article.getTitle() == null ||
+                article.getTitle().isBlank() ||
+                article.getPublishedBy() == null ||
+                article.getPublishedBy().isBlank() ||
+                article.getContent() == null ||
+                article.getContent().isBlank()) {
+
+            return ResponseEntity.badRequest().body("Invalid news article");
+        }
+
         try {
-            if (article == null ||
-                    article.getTitle() == null || article.getTitle().isBlank() ||
-                    article.getContent() == null || article.getContent().isBlank()) {
-
-                System.out.println("ERROR: Invalid news article");
-                return;
-            }
-
             newsService.createNews(article);
+            return ResponseEntity.status(HttpStatus.CREATED).body("News article created");
 
-        } catch (Exception e) {
-            System.out.println("ERROR: Failed to create news article");
-            e.printStackTrace();
+        } catch (NewsCrudException  e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 
     @PutMapping("/api/news/{id}")
-    public void updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
-        try {
-            if (id <= 0 || article == null ||
-                    article.getTitle() == null || article.getTitle().isBlank() ||
-                    article.getContent() == null || article.getContent().isBlank()) {
+    public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
+        if (id <= 0 ||
+                article == null ||
+                article.getTitle() == null ||
+                article.getTitle().isBlank() ||
+                article.getPublishedBy() == null ||
+                article.getPublishedBy().isBlank() ||
+                article.getContent() == null ||
+                article.getContent().isBlank()) {
 
-                System.out.println("ERROR: Invalid news information");
-                return;
-            }
+            return ResponseEntity.badRequest().body("Invalid news information");
+        }
+
+        try {
 
             article.setId(id);
             newsService.updateNews(article);
 
-        } catch (Exception e) {
+            return ResponseEntity.ok().body("News article updated");
+
+        } catch (NewsCrudException  e) {
             System.out.println("ERROR: Failed to update news article");
-            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 
     @DeleteMapping("/api/news/{id}")
-    public void deleteNews(@PathVariable int id) {
+    public ResponseEntity<?>  deleteNews(@PathVariable int id) {
+
+        if (id <= 0) {
+            return ResponseEntity.badRequest().body("Invalid news ID: " + id);
+        }
+
         try {
-            if (id <= 0) {
-                System.out.println("ERROR: Invalid news ID");
-                return;
-            }
 
             newsService.deleteNews(id);
 
-        } catch (Exception e) {
+            return ResponseEntity.ok().body("News article deleted");
+
+        } catch (NewsCrudException  e) {
             System.out.println("ERROR: Failed to delete news article");
-            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 
