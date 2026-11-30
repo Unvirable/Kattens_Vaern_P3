@@ -1,6 +1,7 @@
 package com.kattensvaern.controller;
 
 import com.kattensvaern.database.models.Appointment;
+import com.kattensvaern.database.models.UsersAppointments;
 import com.kattensvaern.database.models.enums.Timeslots;
 import com.kattensvaern.service.AppointmentsService;
 import com.kattensvaern.service.ProfileService;
@@ -9,6 +10,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -38,4 +40,10 @@ public class AppointmentsController {
 
     @GetMapping("/api/getAppointments")
     public List<Appointment> getAllAppointments(){return appointmentsService.getAllAppointments();}
+
+    @GetMapping("/api/getAppointmentsById")
+    public List<UsersAppointments> getUsersAppointments(Authentication authentication){
+        int userId = profileService.findUserByEmail(authentication.getName());
+        return appointmentsService.getUserAppointments(userId);
+    }
 }

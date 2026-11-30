@@ -1,6 +1,9 @@
 package com.kattensvaern.database.DAO;
 
+import com.kattensvaern.controller.AppointmentsController;
 import com.kattensvaern.database.models.Appointment;
+import com.kattensvaern.database.models.UsersAppointments;
+import com.kattensvaern.database.models.enums.Shelter;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -79,4 +82,35 @@ public class AppointmentsDAO {
         }
         return appointments;
     }
+
+    public List<UsersAppointments> getUserAppointments(int userId){
+        List<UsersAppointments> appointments = new ArrayList<>();
+
+        String sql = "SELECT a.appointment_id, a.cat_id, a.appointment_time, c.name, c.located_in " +
+                "FROM addoptionAppointments a JOIN cats c ON c.cat_id = a.cat_id " +
+                "WHERE a.user_id = ? ORDER BY a.appointment_time";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, userId);
+
+            try(ResultSet resultSet = statement.executeQuery()){
+                while(resultSet.next()){
+                    appointments.add(new UsersAppointments(
+                            resultSet.getInt("appointment_id"),
+                            resultSet.getInt("cat_id"),
+                            resultSet.getString("name"),
+                            Shelter.valueOf(resultSet.getString("located_in")).getLabel(),
+                            resultSet.getTimestamp("appointment_time").toLocalDateTime()
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to fetch users appointments",e);
+        }
+        return appointments;
+
+    }
+
 }

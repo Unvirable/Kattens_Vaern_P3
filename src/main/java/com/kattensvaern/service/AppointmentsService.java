@@ -1,7 +1,9 @@
 package com.kattensvaern.service;
 
+import com.kattensvaern.controller.AppointmentsController;
 import com.kattensvaern.database.DAO.AppointmentsDAO;
 import com.kattensvaern.database.models.Appointment;
+import com.kattensvaern.database.models.UsersAppointments;
 import com.kattensvaern.database.models.enums.Timeslots;
 import org.springframework.stereotype.Service;
 
@@ -47,5 +49,9 @@ public class AppointmentsService {
     }
 
     public List<Appointment> getAllAppointments(){return appointmentsDAO.getAllAppointments();}
+
+    public List<UsersAppointments> getUserAppointments(int userId){
+        return appointmentsDAO.getUserAppointments(userId);
+    }
     
 }

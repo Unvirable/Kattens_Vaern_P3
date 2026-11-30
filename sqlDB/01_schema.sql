@@ -67,7 +67,7 @@ CREATE TABLE newsArticles(
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE appointments(
+CREATE TABLE addoptionAppointments(
     appointment_id   SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL references users (user_id) ON DELETE CASCADE,
     cat_id INTEGER NOT NULL references cats (cat_id) ON DELETE CASCADE,
@@ -75,6 +75,6 @@ CREATE TABLE appointments(
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE UNIQUE INDEX one_appointment_per_cat_per_day ON appointments(
+CREATE UNIQUE INDEX one_appointment_per_cat_per_day ON addoptionAppointments(
     cat_id,((appointment_time):: date)
 );
