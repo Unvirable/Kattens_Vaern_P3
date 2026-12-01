@@ -109,13 +109,22 @@ async function getCatDetails(){
         const description = document.createElement("p")
         description.textContent = cat.description;
 
+        const button = document.createElement("button")
+        button.textContent = "Book tid til at møde Katten ";
+        button.classList.add("mødKatten");
+        button.addEventListener("click", () => {
+            window.location.href = `appointmentBooking.html?id=${cat.id}`;
+        });
+
         catBox.appendChild(img)
         catBox.appendChild(name)
         catBox.appendChild(foedselsdag)
         catBox.appendChild(catType)
         catBox.appendChild(city)
         catBox.appendChild(description)
+        catBox.appendChild(button)
     } catch(error){
         console.error("Error", error)
     }
 }
+

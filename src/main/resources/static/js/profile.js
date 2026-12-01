@@ -36,6 +36,51 @@ async function loadProfile() {
     }
 }
 
+async function loadAppointments(){
+
+    const response = await fetch("/api/getAppointmentsById");
+    if(!response.ok){
+        throw new Error("Failed to fetch appointments for the user")
+    }
+    const appointments = await response.json();
+
+    console.log(appointments)
+    if(appointments.length === 0 ) return;
+
+    const appointmentsBox = document.getElementById("appointments");
+    const header = document.createElement("h2");
+    header.textContent = "Aftaler: "
+    appointmentsBox.appendChild(header);
+
+    appointments.forEach(appointment =>{
+        const card = document.createElement("div")
+        card.classList.add("appointment")
+
+        const catName = document.createElement("h3")
+        catName.textContent = "Katten du skal møde er " + appointment.catName;
+
+        const location = document.createElement("p")
+        location.textContent = "Mødet er ved vores afdeling i " + appointment.Location;
+
+        const appointmentTime = document.createElement("p")
+        appointmentTime.textContent ="Mødetidspuntket er " + new Date(appointment.appointmentTime).toLocaleString("da-DK",{
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        card.appendChild(catName)
+        card.appendChild(location)
+        card.appendChild(appointmentTime)
+        appointmentsBox.appendChild(card)
+    })
+
+
+
+}
+
 document.addEventListener("DOMContentLoaded", loadProfile);
 
 
