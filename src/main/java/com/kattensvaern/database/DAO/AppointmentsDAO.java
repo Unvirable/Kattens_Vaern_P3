@@ -21,7 +21,7 @@ public class AppointmentsDAO {
     }
 
     public void createAppointment(int userId, int catId, LocalDateTime appointmentTime){
-        String sql = "INSERT INTO appointments (user_id, cat_id, appointment_time)" +
+        String sql = "INSERT INTO adoptionAppointments (user_id, cat_id, appointment_time)" +
                 " VALUES (?,?,?)";
 
         try(Connection connection = dataSource.getConnection();
@@ -42,7 +42,7 @@ public class AppointmentsDAO {
 
     public boolean isCatBooked(int catId, LocalDate date){
 
-        String sql = "SELECT EXISTS (SELECT 1 FROM appointments WHERE cat_id = ? AND appointment_time::date = ?)";
+        String sql = "SELECT EXISTS (SELECT 1 FROM adoptionAppointments WHERE cat_id = ? AND appointment_time::date = ?)";
 
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)){
@@ -63,7 +63,7 @@ public class AppointmentsDAO {
     public List<Appointment> getAllAppointments(){
         List<Appointment> appointments = new ArrayList<>();
 
-        String sql = "SELECT user_id, cat_id, appointment_time FROM appointments";
+        String sql = "SELECT user_id, cat_id, appointment_time FROM adoptionAppointments";
 
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql);
@@ -87,7 +87,7 @@ public class AppointmentsDAO {
         List<UsersAppointments> appointments = new ArrayList<>();
 
         String sql = "SELECT a.appointment_id, a.cat_id, a.appointment_time, c.name, c.located_in " +
-                "FROM addoptionAppointments a JOIN cats c ON c.cat_id = a.cat_id " +
+                "FROM adoptionAppointments a JOIN cats c ON c.cat_id = a.cat_id " +
                 "WHERE a.user_id = ? ORDER BY a.appointment_time";
 
         try(Connection connection = dataSource.getConnection();

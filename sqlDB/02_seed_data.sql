@@ -163,7 +163,7 @@ VALUES
         'Kattens Værn'
     );
 
-INSERT INTO addoptionAppointments (user_id, cat_id, appointment_time)
+INSERT INTO adoptionAppointments (user_id, cat_id, appointment_time)
 VALUES
     (2, 5,  '2026-12-07 09:00'),
     (3, 6,  '2026-12-07 11:00'),

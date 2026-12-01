@@ -24,9 +24,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                 // Only logged-in users can access their profile, protected API
                 .requestMatchers("/api/profile").authenticated()
-                // require login for cats, protected API              
+                // require login for cats, protected API
                 .requestMatchers("/api/mycats", "/api/mycats/**").authenticated()
-                .requestMatchers("/api/createAppointment").authenticated()
+                .requestMatchers("/api/createAppointment", "/api/getTimeslotsForCat").authenticated()
                 // protected HTML pages
                 .requestMatchers(
                     "/html/profilePage.html",
@@ -55,7 +55,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/html/loginPage.html")
                 .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/html/newsPage.html", true)
+                .defaultSuccessUrl("/html/newsPage.html")
                 .failureUrl("/html/loginPage.html?error")
                 .permitAll()
             )
