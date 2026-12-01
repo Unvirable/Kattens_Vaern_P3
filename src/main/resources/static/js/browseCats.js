@@ -23,6 +23,16 @@ function renderCats(cats){
             const catElement = document.createElement("div");
             catElement.classList.add("cat");
 
+            const img = document.createElement("img")
+            img.src = `/api/getCatImage?id=${cat.id}`;
+            img.alt = cat.name;
+            img.loading = "lazy";
+            img.classList.add("catImage");
+            img.onerror = () => {
+                img.onerror = null;
+                img.src = "/images/placeholder.jpg"
+            }
+
             const name = document.createElement("h2");
             name.textContent = "Navn: " + cat.name;
 
@@ -46,6 +56,7 @@ function renderCats(cats){
                 window.location.href = `individualCatInfo.html?id=${cat.id}`
             });
 
+            catElement.appendChild(img);
             catElement.appendChild(name);
             catElement.appendChild(age);
             catElement.appendChild(city);
@@ -74,6 +85,15 @@ async function getCatDetails(){
         const cat = await response.json()
         const catBox = document.getElementById("catDetails");
 
+        const img = document.createElement("img")
+        img.src = `/api/getCatImage?id=${cat.id}`;
+        img.alt = cat.name;
+        img.classList.add("catImage");
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = "/images/placeholder.jpg"
+        }
+
         const name = document.createElement("h2")
         name.textContent = cat.name;
 
@@ -89,12 +109,22 @@ async function getCatDetails(){
         const description = document.createElement("p")
         description.textContent = cat.description;
 
+        const button = document.createElement("button")
+        button.textContent = "Book tid til at møde Katten ";
+        button.classList.add("mødKatten");
+        button.addEventListener("click", () => {
+            window.location.href = `appointmentBooking.html?id=${cat.id}`;
+        });
+
+        catBox.appendChild(img)
         catBox.appendChild(name)
         catBox.appendChild(foedselsdag)
         catBox.appendChild(catType)
         catBox.appendChild(city)
         catBox.appendChild(description)
+        catBox.appendChild(button)
     } catch(error){
         console.error("Error", error)
     }
 }
+

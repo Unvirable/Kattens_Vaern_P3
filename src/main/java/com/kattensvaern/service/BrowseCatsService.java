@@ -5,6 +5,7 @@ import com.kattensvaern.database.DAO.CatDAO;
 import com.kattensvaern.database.models.Cat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.kattensvaern.database.models.CatImage;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -98,5 +99,7 @@ public class BrowseCatsService {
             return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
+
+    public CatImage getCatImage(int id){ return catDAO.getCatImage(id);}
 
 }

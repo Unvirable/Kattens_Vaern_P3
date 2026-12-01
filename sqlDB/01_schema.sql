@@ -18,6 +18,12 @@ CREATE TABLE cats(
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE catimages(
+    cat_id INT PRIMARY KEY REFERENCES cats(cat_id) ON DELETE CASCADE,
+    content_type varchar(50) NOT NULL,
+    data BYTEA NOT NULL
+);
+
 CREATE TABLE userInfo(
     user_info_id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL UNIQUE references users (user_id),
@@ -59,4 +65,16 @@ CREATE TABLE newsArticles(
     content TEXT NOT NULL,
     published_by varchar(200) NOT NULL,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE adoptionAppointments(
+    appointment_id   SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL references users (user_id) ON DELETE CASCADE,
+    cat_id INTEGER NOT NULL references cats (cat_id) ON DELETE CASCADE,
+    appointment_time TIMESTAMP NOT NULL,
+    date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX one_appointment_per_cat_per_day ON adoptionAppointments(
+    cat_id,((appointment_time):: date)
 );

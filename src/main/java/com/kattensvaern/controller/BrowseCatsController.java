@@ -2,10 +2,14 @@ package com.kattensvaern.controller;
 
 import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.models.Cat;
+import com.kattensvaern.database.models.CatImage;
 import com.kattensvaern.service.BrowseCatsService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+
+
 
 import java.util.List;
 
@@ -72,4 +76,12 @@ public class BrowseCatsController {
         }
     }
 
+    @GetMapping("/api/getCatImage")
+    public ResponseEntity<byte[]> getCatImage(@RequestParam int id){
+        CatImage img = browseCatsService.getCatImage(id);
+
+        if(img == null){return ResponseEntity.notFound().build();}
+
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(img.contentType())).body((img.data()));
+        }
 }
