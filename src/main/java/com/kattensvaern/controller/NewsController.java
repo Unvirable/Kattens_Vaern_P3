@@ -36,16 +36,13 @@ public class NewsController {
     @GetMapping("/api/news/{id}")
     public ResponseEntity<?> findNewsById(@PathVariable int id) {
 
-        if (id <= 0) {
-            return ResponseEntity.badRequest().body("Invalid news information");
-        }
-
         try {
             //return ok message + the article we want
             NewsArticle article = newsService.findNewsById(id);
 
             if (article == null) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");            }
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");
+            }
 
             return ResponseEntity.ok(article);
 
@@ -57,46 +54,22 @@ public class NewsController {
     @PostMapping("/api/news")
     public ResponseEntity<?> createNews(@RequestBody NewsArticle article) {
 
-        if (article == null ||
-                article.getTitle() == null ||
-                article.getTitle().isBlank() ||
-                article.getPublishedBy() == null ||
-                article.getPublishedBy().isBlank() ||
-                article.getContent() == null ||
-                article.getContent().isBlank()) {
-
-            return ResponseEntity.badRequest().body("Invalid news article");
-        }
 
         try {
-            newsService.createNews(article);
-            return ResponseEntity.status(HttpStatus.CREATED).body("News article created");
+            return newsService.createNews(article);
 
-        } catch (NewsCrudException  e) {
+        } catch (NewsCrudException e) {
             return ResponseEntity.internalServerError().body(e.getMessage());
         }
     }
 
     @PutMapping("/api/news/{id}")
     public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
-        if (id <= 0 ||
-                article == null ||
-                article.getTitle() == null ||
-                article.getTitle().isBlank() ||
-                article.getPublishedBy() == null ||
-                article.getPublishedBy().isBlank() ||
-                article.getContent() == null ||
-                article.getContent().isBlank()) {
-
-            return ResponseEntity.badRequest().body("Invalid news information");
-        }
 
         try {
 
             article.setId(id);
-            newsService.updateNews(article);
-
-            return ResponseEntity.ok().body("News article updated");
+            return newsService.updateNews(id,article);
 
         } catch (NewsCrudException  e) {
             System.out.println("ERROR: Failed to update news article");
@@ -107,15 +80,10 @@ public class NewsController {
     @DeleteMapping("/api/news/{id}")
     public ResponseEntity<?>  deleteNews(@PathVariable int id) {
 
-        if (id <= 0) {
-            return ResponseEntity.badRequest().body("Invalid news ID: " + id);
-        }
 
         try {
 
-            newsService.deleteNews(id);
-
-            return ResponseEntity.ok().body("News article deleted");
+            return newsService.deleteNews(id);
 
         } catch (NewsCrudException  e) {
             System.out.println("ERROR: Failed to delete news article");
