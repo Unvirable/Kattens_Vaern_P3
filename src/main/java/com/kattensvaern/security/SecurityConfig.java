@@ -47,6 +47,7 @@ public class SecurityConfig {
                     "/css/**",
                     "/js/**",
                     "/favicon.ico",
+                        "/NiceImages/**",
                     "/api/getAppointments"
                 ).permitAll()
                 // All other requests require authentication
