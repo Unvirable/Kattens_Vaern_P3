@@ -1,7 +1,10 @@
 package com.kattensvaern.controller;
 
+import com.kattensvaern.customExceptions.NewsCrudException;
 import com.kattensvaern.database.models.NewsArticle;
 import com.kattensvaern.service.NewsService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -30,24 +34,61 @@ public class NewsController {
 
 
     @GetMapping("/api/news/{id}")
-    public NewsArticle findNewsById(@PathVariable int id) {
-        return newsService.findNewsById(id);
+    public ResponseEntity<?> findNewsById(@PathVariable int id) {
+
+        try {
+            //return ok message + the article we want
+            NewsArticle article = newsService.findNewsById(id);
+
+            if (article == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");
+            }
+
+            return ResponseEntity.ok(article);
+
+        } catch (NewsCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
     @PostMapping("/api/news")
-    public void createNews(@RequestBody NewsArticle article) {
-        newsService.createNews(article);
+    public ResponseEntity<?> createNews(@RequestBody NewsArticle article) {
+
+
+        try {
+            return newsService.createNews(article);
+
+        } catch (NewsCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
     @PutMapping("/api/news/{id}")
-    public void updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
-        article.setId(id);
-        newsService.updateNews(article);
+    public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
+
+        try {
+
+            article.setId(id);
+            return newsService.updateNews(id,article);
+
+        } catch (NewsCrudException  e) {
+            System.out.println("ERROR: Failed to update news article");
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/api/news/{id}")
-    public void deleteNews(@PathVariable int id) {
-        newsService.deleteNews(id);
+    public ResponseEntity<?>  deleteNews(@PathVariable int id) {
+
+
+        try {
+
+            return newsService.deleteNews(id);
+
+        } catch (NewsCrudException  e) {
+            System.out.println("ERROR: Failed to delete news article");
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
 }

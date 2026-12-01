@@ -1,19 +1,14 @@
 package com.kattensvaern.controller;
 
+import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.database.models.CatImage;
 import com.kattensvaern.service.BrowseCatsService;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+
 
 
 import java.util.List;
@@ -40,20 +35,45 @@ public class BrowseCatsController {
    }
 
 
+   // we are returning a ResponseEntity back as HTTP
     @PostMapping("/api/cats")
-    public void createCat(@RequestBody Cat cat) {
-        browseCatsService.createCat(cat);
+    public ResponseEntity<?> createCat(@RequestBody Cat cat) {
+
+        try {
+            return browseCatsService.createCat(cat);
+
+        } catch(CatCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
+
     }
 
     @PutMapping("/api/cats/{id}")
-    public void updateCat(@PathVariable int id, @RequestBody Cat cat) {
-        cat.setId(id);
-        browseCatsService.updateCat(cat);
+    public ResponseEntity<?> updateCat(@PathVariable int id, @RequestBody Cat cat) {
+
+
+        try {
+
+            cat.setId(id);
+            return browseCatsService.updateCat(id, cat);
+            // No fancy updated so just return 200 ok
+
+        } catch (CatCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/api/cats/{id}")
-    public void deleteCat(@PathVariable int id) {
-        browseCatsService.deleteCat(id);
+    public ResponseEntity<?> deleteCat(@PathVariable int id) {
+
+
+        try {
+
+            return browseCatsService.deleteCat(id);
+
+        } catch (CatCrudException e) {
+            return ResponseEntity.internalServerError().body(e.getMessage());
+        }
     }
 
     @GetMapping("/api/getCatImage")

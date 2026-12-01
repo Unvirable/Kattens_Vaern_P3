@@ -1,5 +1,6 @@
 package com.kattensvaern.database.DAO;
 
+import com.kattensvaern.customExceptions.NewsCrudException;
 import com.kattensvaern.database.models.NewsArticle;
 import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
@@ -50,7 +51,7 @@ public class NewsDAO {
 
 
     // FIND NEWS BY ID
-    public NewsArticle findNewsById(int id) {
+    public NewsArticle findNewsById(int id) throws NewsCrudException {
         String sql = "SELECT news_article_id, title, content, date_created, published_by FROM newsarticles WHERE news_article_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -71,7 +72,8 @@ public class NewsDAO {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
+            throw new NewsCrudException("Failed to find news by ID");
         }
 
         return null;
@@ -88,11 +90,15 @@ public class NewsDAO {
             stmt.setString(3, article.getPublishedBy());
 
 
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new NewsCrudException("Failed to create news");
+            }
 
         } catch (SQLException e) {
-            System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new NewsCrudException("Failed to create News");
         }
     }
 
@@ -105,11 +111,15 @@ public class NewsDAO {
 
             stmt.setInt(1, id);
 
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new NewsCrudException("Failed to delete news");
+            }
 
         } catch (SQLException e) {
-            System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new NewsCrudException("Failed to delete news");
         }
     }
 
@@ -125,11 +135,15 @@ public class NewsDAO {
             stmt.setString(3, article.getPublishedBy());
             stmt.setInt(4, article.getId());
 
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new NewsCrudException("Failed to update news");
+            }
 
         } catch (SQLException e) {
-            System.out.println("SOMETHINGS WRONG AAAAAAAAAAAH");
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new NewsCrudException("Failed to update news");
         }
     }
 
