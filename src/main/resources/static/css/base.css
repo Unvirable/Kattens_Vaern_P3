@@ -33,8 +33,7 @@ body {
     max-width: var(--phone-width);
     height: 100dvh;
     margin: 0 auto;
-    padding: 0 var(--gap) var(--gap);
-    overflow-y: auto;
+    padding: 0 var(--gap) 110px;    overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--cream);
     color: var(--ink);
@@ -69,12 +68,37 @@ a { color: var(--green); }
 
 /* ---------- Navbar (works with <ul><li><a> or plain <a>) ---------- */
 #navBar {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    bottom: 0;
+
+    /* Center without transform */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+
+    width: 414px;
+    max-width: 100vw;
+
     z-index: 10;
-    margin: 0 calc(var(--gap) * -1);
     background-color: var(--white);
-    border-bottom: 1px solid var(--sand-dark);
+    border-top: 1px solid var(--sand-dark);
+    border-radius: 0 0 28px 28px;
+
+    overflow: visible;
+}
+
+@media (min-width: 431px) {
+    #navBar {
+        bottom: 28px;
+    }
+}
+
+body {
+    scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
 }
 
 #navBar ul,
@@ -85,6 +109,8 @@ a { color: var(--green); }
     margin: 0;
     padding: 0;
     list-style: none;
+    overflow: hidden;
+    border-radius: 0 0 28px 28px;
 }
 
 #navBar li { flex: 1; list-style: none; }
@@ -102,42 +128,50 @@ a { color: var(--green); }
 #navBar a:hover { background-color: var(--green-soft); }
 
 
-/* Small, circular profile button */
+/* Profile button - TOP RIGHT of phone */
 #profileIcon {
-    position: absolute;
-    right: 8px;
-    top: calc(100% + 6px);
+    position: fixed;
+
+    top: 36px;
+    left: calc(50% + 165px);
+    right: auto;
 
     width: 34px;
     height: 34px;
-    padding: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: rgba(255, 255, 255, 0.65);
+    padding: 0;
+    background: white;
     border: 1px solid rgba(41, 76, 61, 0.2);
     border-radius: 50%;
 
     font-size: 18px;
-    text-decoration: none;
     color: var(--green);
+    text-decoration: none;
 
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(4px);
+    z-index: 20;
+}
 
-    transition: background 0.2s ease;
+/* Phone on smaller screens */
+@media (max-width: 430px) {
+    #profileIcon {
+        top: 16px;
+        left: auto;
+        right: 16px;
+    }
 }
 
 #profileIcon:hover {
-    background: rgba(255, 255, 255, 0.95);
+    background: white;
 }
 
 #profileIcon[hidden] {
     display: none;
 }
-
 /* Nyhedsside */
 #newsContainer {
     display: flex;
