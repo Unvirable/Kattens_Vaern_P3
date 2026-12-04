@@ -16,13 +16,13 @@ INSERT INTO users (user_type, password_hash) VALUES
 -- =============================================
 
 INSERT INTO userInfo
-(user_id, name, email, phonenumber, age, address)
+(user_id, name, email, phonenumber, birthday, address)
 VALUES
-    (1, 'Emma Nielsen', 'emma.nielsen@example.com', '+4512345678', 32, 'Nørregade 12, 9000 Aalborg'),
-    (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', 27, 'Vesterbro 45, 9000 Aalborg'),
-    (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', 24, 'Algade 18, 9000 Aalborg'),
-    (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', 41, 'Boulevarden 22, 9000 Aalborg'),
-    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', 29, 'Kastetvej 31, 9000 Aalborg');
+    (1, 'Emma Nielsen', 'emma.nielsen@example.com', '+4512345678', '1994-03-14', 'Nørregade 12, 9000 Aalborg'),
+    (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', '1999-07-22', 'Vesterbro 45, 9000 Aalborg'),
+    (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', '2002-11-05', 'Algade 18, 9000 Aalborg'),
+    (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', '1985-05-30', 'Boulevarden 22, 9000 Aalborg'),
+    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg');
 
 
 -- =============================================

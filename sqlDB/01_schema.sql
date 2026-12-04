@@ -19,18 +19,19 @@ CREATE TABLE cats(
 );
 
 CREATE TABLE catimages(
-    cat_id INT PRIMARY KEY REFERENCES cats(cat_id) ON DELETE CASCADE,
+    image_id SERIAL PRIMARY KEY,
+    cat_id INT UNIQUE REFERENCES cats(cat_id) ON DELETE CASCADE,
     content_type varchar(50) NOT NULL,
     data BYTEA NOT NULL
 );
 
 CREATE TABLE userInfo(
     user_info_id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL UNIQUE references users (user_id),
+    user_id INTEGER NOT NULL UNIQUE references users (user_id) ON DELETE CASCADE,
     name varchar(80) NOT NULL,
     email varchar(200) NOT NULL UNIQUE,
     phonenumber varchar(20) NOT NULL UNIQUE,
-    age integer NOT NULL,
+    birthday DATE NOT NULL,
     address varchar(200) NOT NULL,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -38,24 +39,24 @@ CREATE TABLE userInfo(
 CREATE TABLE membership(
     membership_id SERIAL PRIMARY KEY,
     is_member BOOLEAN NOT NULL,
-    membership_number varchar(200) NOT NULL,
-    user_id INTEGER NOT NULL UNIQUE references users (user_id),
+    membership_number varchar(200),
+    user_id INTEGER NOT NULL UNIQUE references users (user_id) ON DELETE CASCADE,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE adoptionRecord(
     adoption_record_id SERIAL PRIMARY KEY,
-    user_id INTEGER references users(user_id),
-    cat_id INTEGER references cats(cat_id),
+    user_id INTEGER references users(user_id) ON DELETE RESTRICT,
+    cat_id INTEGER references cats(cat_id) ON DELETE RESTRICT,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE medicalRecord(
     medical_record_id SERIAL PRIMARY KEY,
-    cat_id INTEGER references cats(cat_id),
+    cat_id INTEGER references cats(cat_id) ON DELETE CASCADE,
     record_type varchar(200) NOT NULL,
     description varchar(500) NOT NULL,
-    next_dueDate DATE NOT NULL,
+    next_dueDate DATE,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
