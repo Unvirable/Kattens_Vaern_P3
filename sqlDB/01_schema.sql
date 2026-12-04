@@ -19,7 +19,8 @@ CREATE TABLE cats(
 );
 
 CREATE TABLE catimages(
-    cat_id INT PRIMARY KEY REFERENCES cats(cat_id) ON DELETE CASCADE,
+    image_id SERIAL PRIMARY KEY,
+    cat_id INT UNIQUE REFERENCES cats(cat_id) ON DELETE CASCADE,
     content_type varchar(50) NOT NULL,
     data BYTEA NOT NULL
 );
