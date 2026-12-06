@@ -3,7 +3,7 @@ CREATE TABLE users(
     user_type varchar(50) NOT NULL DEFAULT 'user',
     password_hash VARCHAR(255) NOT NULL,
     enabled BOOLEAN NOT NULL DEFAULT TRUE
-    
+
 );
 
 CREATE TABLE cats(
@@ -20,7 +20,7 @@ CREATE TABLE cats(
 
 CREATE TABLE catimages(
     image_id SERIAL PRIMARY KEY,
-    cat_id INT UNIQUE REFERENCES cats(cat_id) ON DELETE CASCADE,
+    cat_id INTEGER NOT NULL UNIQUE REFERENCES cats(cat_id) ON DELETE CASCADE,
     content_type varchar(50) NOT NULL,
     data BYTEA NOT NULL
 );
@@ -46,14 +46,14 @@ CREATE TABLE membership(
 
 CREATE TABLE adoptionRecord(
     adoption_record_id SERIAL PRIMARY KEY,
-    user_id INTEGER references users(user_id) ON DELETE RESTRICT,
-    cat_id INTEGER references cats(cat_id) ON DELETE RESTRICT,
+    user_id INTEGER NOT NULL references users(user_id) ON DELETE RESTRICT,
+    cat_id INTEGER NOT NULL references cats(cat_id) ON DELETE RESTRICT,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE medicalRecord(
     medical_record_id SERIAL PRIMARY KEY,
-    cat_id INTEGER references cats(cat_id) ON DELETE CASCADE,
+    cat_id INTEGER NOT NULL references cats(cat_id) ON DELETE CASCADE,
     record_type varchar(200) NOT NULL,
     description varchar(500) NOT NULL,
     next_dueDate DATE,
