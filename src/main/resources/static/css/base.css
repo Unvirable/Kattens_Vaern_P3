@@ -226,3 +226,7 @@ body::-webkit-scrollbar {
 .newsArticle button:hover {
     background-color: var(--green-2);
 }
+
+#headerNews{
+    text-align: center;
+}
