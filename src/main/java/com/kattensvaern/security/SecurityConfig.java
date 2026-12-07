@@ -36,6 +36,7 @@ public class SecurityConfig {
 
                 // Public pages and API endpoints
                 .requestMatchers(
+                    "/error",
                     "/api/getCats",
                     "/api/getCatImage",
                     "/api/findCatById",
