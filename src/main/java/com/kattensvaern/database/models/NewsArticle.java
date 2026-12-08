@@ -11,6 +11,8 @@ public class NewsArticle {
     private String imageUrl;
     private String publishedBy;
 
+    public NewsArticle() {
+    }
 
     public NewsArticle(int id, String title, String content, LocalDate date, String publishedBy, String imageUrl) {
         this.id = id;

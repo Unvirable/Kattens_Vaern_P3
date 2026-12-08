@@ -1,6 +1,7 @@
 package com.kattensvaern.database.DAO;
 
 import com.kattensvaern.customExceptions.CatCrudException;
+import com.kattensvaern.customExceptions.NewsCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.database.models.CatImage;
 import com.kattensvaern.database.models.enums.*;
@@ -79,22 +80,30 @@ public class CatDAO {
         String sql = "INSERT INTO cats (name, birthday, gender, cat_type, located_in, description, availability) VALUES(?, ?, ?, ?, ?, ?, ?)";
 
        try (Connection conn = dataSource.getConnection();
-           PreparedStatement stmt = conn.prepareStatement(sql)) {
+           PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
 
 
                stmt.setString(1, cat.getName());
                stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
-               stmt.setObject(3, cat.getGender());
-               stmt.setObject(4, cat.getCatType());
-               stmt.setObject(5, cat.getLocatedIn());
+               stmt.setObject(3, cat.getGender().name());
+               stmt.setObject(4, cat.getCatType().name());
+               stmt.setObject(5, cat.getLocatedIn().name());
                stmt.setString(6, cat.getDescription());
-               stmt.setObject(7, cat.getAvailability());
+               stmt.setObject(7, cat.getAvailability().name());
 
            int rowsAffected = stmt.executeUpdate();
 
            if (rowsAffected == 0) {
                throw new CatCrudException("failed to create cat");
+           }
+
+           try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+               if (generatedKeys.next()) {
+                   cat.setId(generatedKeys.getInt(1));
+               } else {
+                   throw new NewsCrudException("Failed to retrieve generated news ID");
+               }
            }
 
        } catch (SQLException e){
@@ -146,11 +155,11 @@ public class CatDAO {
 
             stmt.setString(1, cat.getName());
             stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
-            stmt.setObject(3, cat.getGender());
-            stmt.setObject(4, cat.getCatType());
-            stmt.setObject(5, cat.getLocatedIn());
+            stmt.setObject(3, cat.getGender().name());
+            stmt.setObject(4, cat.getCatType().name());
+            stmt.setObject(5, cat.getLocatedIn().name());
             stmt.setString(6, cat.getDescription());
-            stmt.setObject(7, cat.getAvailability());
+            stmt.setObject(7, cat.getAvailability().name());
             stmt.setInt(8, cat.getId());
 
             int rowsAffected = stmt.executeUpdate();

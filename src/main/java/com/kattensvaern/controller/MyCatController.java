@@ -2,6 +2,7 @@
 package com.kattensvaern.controller;
 
 import com.kattensvaern.database.models.Cat;
+import com.kattensvaern.service.BrowseCatsService;
 import com.kattensvaern.service.MyCatService;
 
 import org.springframework.http.HttpStatus;
@@ -21,9 +22,11 @@ import java.util.List;
 public class MyCatController {
 
     private final MyCatService myCatService;
+    private final BrowseCatsService browseCatService;
 
-    public MyCatController(MyCatService myCatService) {
+    public MyCatController(MyCatService myCatService, BrowseCatsService browseCatService) {
         this.myCatService = myCatService;
+        this.browseCatService = browseCatService;
     }
 
     @GetMapping("/api/mycats")
@@ -56,7 +59,21 @@ public class MyCatController {
             );
         }
 
+        if (browseCatService.findCatById(catId) == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Cat not found"
+            );
+        }
+
         String email = authentication.getName();
+
+        if (myCatService.getCatsByOwnerEmail(email).stream().noneMatch(cat -> cat.getId() == catId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You do not have permission to view this cat's medical records"
+            );
+        }
 
         return myCatService.getMedicalRecords(catId, email);
     }

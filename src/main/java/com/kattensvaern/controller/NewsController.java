@@ -65,8 +65,10 @@ public class NewsController {
 
     @PutMapping("/api/news/{id}")
     public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
-
         try {
+            if (newsService.findNewsById(id) == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");
+            }
 
             article.setId(id);
             return newsService.updateNews(id,article);

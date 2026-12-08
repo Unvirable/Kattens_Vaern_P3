@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class NewsService {
@@ -46,7 +47,11 @@ public class NewsService {
 
         try {
             newsDAO.CreateNews(article);
-            return ResponseEntity.status(HttpStatus.CREATED).body("News article created");
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(Map.of(
+                            "message", "News article created",
+                            "id", article.getId()
+                    ));
 
         } catch (NewsCrudException  e) {
             return ResponseEntity.internalServerError().body(e.getMessage());

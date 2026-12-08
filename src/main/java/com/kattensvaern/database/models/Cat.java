@@ -14,6 +14,9 @@ public class Cat {
     private String description;
     private Availability availability;
 
+    public Cat() {
+    }
+
     public Cat(int id, String name, LocalDate birthday, Gender gender, CatType catType,
                Shelter locatedIn, String description, Availability availability){
         this.id = id;

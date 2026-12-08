@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import com.kattensvaern.database.models.CatImage;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Map;
 
 //Talks with CatDAO
 @Service
@@ -32,6 +33,7 @@ public class BrowseCatsService {
 
             if      (cat == null ||
                     cat.getName() == null || cat.getName().isBlank() ||
+                    cat.getName().length() > 50 ||
                     cat.getBirthday() == null ||
                     cat.getGender() == null ||
                     cat.getCatType() == null ||
@@ -46,7 +48,8 @@ public class BrowseCatsService {
 
             catDAO.CreateCat(cat);
             // return a successful 201 CREATED back as HTTP
-            return ResponseEntity.status(HttpStatus.CREATED).body("Cat created");
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(Map.of("message", "Cat created", "id", cat.getId()));
 
         } catch (CatCrudException e) {
             // return internal server error since something wrong happened inside the server
