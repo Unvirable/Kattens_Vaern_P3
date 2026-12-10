@@ -51,7 +51,9 @@ public class CatDAO {
                     cats.add(mapRow(rs));
                 }
 
-        }catch (SQLException e){ e.printStackTrace();}
+        }catch (SQLException e){
+            throw new CatCrudException("Failed to retrieve cats.", e);
+        }
         return cats;
     }
 
@@ -69,7 +71,9 @@ public class CatDAO {
                   return mapRow(rs);
                }
            }
-       } catch (SQLException e){ e.printStackTrace();}
+       }catch (SQLException e) {
+           throw new CatCrudException("Failed to find cat by ID.", e);
+       }
 
        return null;
    }
@@ -97,9 +101,8 @@ public class CatDAO {
                throw new CatCrudException("failed to create cat");
            }
 
-       } catch (SQLException e){
-           System.out.println(e.getMessage());
-           throw new CatCrudException("failed to create cat");
+       } catch (SQLException e) {
+           throw new CatCrudException("Failed to create cat.", e);
        }
    };
 
@@ -108,41 +111,34 @@ public class CatDAO {
 
 
 
-    public void DeleteCat(int id) throws CatCrudException{
+    public boolean DeleteCat(int id) throws CatCrudException {
+
         String sql = "DELETE FROM cats WHERE cat_id = ?";
 
-        try(Connection conn = dataSource.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
 
-
             int rowsAffected = stmt.executeUpdate();
 
-            if (rowsAffected == 0) {
-                throw new CatCrudException("failed to delete cat");
-            }
+            return rowsAffected > 0;
 
-        } catch (SQLException e){
-            System.out.println(e.getMessage());
-            throw new CatCrudException("failed to delete cat");
+        } catch (SQLException e) {
+
+            throw new CatCrudException("Failed to delete cat.", e);
         }
-
-
-}
+    }
 
 
 
 
-    public void UpdateCat(Cat cat) throws CatCrudException{
+    public boolean UpdateCat(Cat cat) throws CatCrudException {
+
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
-        try(Connection conn = dataSource.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, cat.getName());
             stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
@@ -155,17 +151,13 @@ public class CatDAO {
 
             int rowsAffected = stmt.executeUpdate();
 
-            if (rowsAffected == 0) {
-                throw new CatCrudException("failed to update cat");
-            }
+            return rowsAffected > 0;
 
-        } catch (SQLException e){
-            System.out.println(e.getMessage());
-            throw new CatCrudException("failed to update cat");
+        } catch (SQLException e) {
+
+            throw new CatCrudException("Failed to update cat.", e);
         }
-
-    };
-
+    }
 
 
 
@@ -206,8 +198,8 @@ public class CatDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
-                "Failed to load adopted cats", e
+            throw new CatCrudException(
+                    "Failed to load adopted cats.", e
             );
         }
 
@@ -258,8 +250,8 @@ public class CatDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
-                "Failed to load medical records", e
+            throw new CatCrudException(
+                    "Failed to load medical records.", e
             );
         }
 
@@ -282,7 +274,9 @@ public class CatDAO {
 
                 }
             }
-        } catch (SQLException e){ e.printStackTrace();}
+        } catch (SQLException e) {
+            throw new CatCrudException("Failed to retrieve cat image.", e);
+        }
 
         return null;
 

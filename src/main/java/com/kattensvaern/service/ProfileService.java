@@ -1,6 +1,7 @@
 
 package com.kattensvaern.service;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import com.kattensvaern.database.DAO.UserDAO;
 import com.kattensvaern.database.models.UserProfile;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,10 @@ public class ProfileService {
     public int findUserByEmail(String email){
         UserDAO.UserCredentials user = userDAO.findByEmail(email);
         if(user == null){
-            throw new IllegalArgumentException("Bruger findes ikke");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Bruger findes ikke"
+            );
         }
         return user.id();
     }

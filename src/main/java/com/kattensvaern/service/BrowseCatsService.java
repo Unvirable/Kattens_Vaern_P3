@@ -1,12 +1,12 @@
 package com.kattensvaern.service;
 
-import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.DAO.CatDAO;
 import com.kattensvaern.database.models.Cat;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import com.kattensvaern.database.models.CatImage;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 //Talks with CatDAO
@@ -23,39 +23,49 @@ public class BrowseCatsService {
     }
 
     public Cat findCatById(int id){
-        return catDAO.findCatById(id);
-    }
 
-    public ResponseEntity<?> createCat(Cat cat) throws CatCrudException {
-
-        try {
-
-            if      (cat == null ||
-                    cat.getName() == null || cat.getName().isBlank() ||
-                    cat.getBirthday() == null ||
-                    cat.getGender() == null ||
-                    cat.getCatType() == null ||
-                    cat.getDescription() == null ||
-                    cat.getDescription().isBlank() ||
-                    cat.getLocatedIn() == null ||
-                    cat.getAvailability() == null) {
-
-                // Bad request sends back 400 Bad request since its the client that supplied wrong info
-                return ResponseEntity.badRequest().body("Invalid cat information");
-            }
-
-            catDAO.CreateCat(cat);
-            // return a successful 201 CREATED back as HTTP
-            return ResponseEntity.status(HttpStatus.CREATED).body("Cat created");
-
-        } catch (CatCrudException e) {
-            // return internal server error since something wrong happened inside the server
-            return ResponseEntity.internalServerError().body(e.getMessage());
+        if (id <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid cat ID"
+            );
         }
 
+        Cat cat = catDAO.findCatById(id);
+
+        if (cat == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Cat not found"
+            );
+        }
+
+        return cat;
     }
 
-    public ResponseEntity<?> updateCat(int catid,Cat cat) throws CatCrudException  {
+    public void createCat(Cat cat) {
+
+        if (cat == null ||
+                cat.getName() == null || cat.getName().isBlank() ||
+                cat.getBirthday() == null ||
+                cat.getGender() == null ||
+                cat.getCatType() == null ||
+                cat.getDescription() == null ||
+                cat.getDescription().isBlank() ||
+                cat.getLocatedIn() == null ||
+                cat.getAvailability() == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid cat information"
+            );
+        }
+
+        catDAO.CreateCat(cat);
+    }
+
+
+    public void updateCat(int catid, Cat cat) {
 
         if (catid <= 0 ||
                 cat == null ||
@@ -68,38 +78,60 @@ public class BrowseCatsService {
                 cat.getDescription().isBlank() ||
                 cat.getAvailability() == null) {
 
-            return ResponseEntity.badRequest().body("Invalid cat information");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid cat information"
+            );
         }
 
-        try {
-            cat.setId(catid);
-            catDAO.UpdateCat(cat);// No fancy updated so just return 200 ok
-            return ResponseEntity.ok().body("Cat updated");
+        cat.setId(catid);
+        boolean updated = catDAO.UpdateCat(cat);
 
-        } catch (CatCrudException e) {
-            return ResponseEntity.internalServerError().body(e.getMessage());
+        if (!updated) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Cat not found"
+            );
         }
-
-
-
     }
 
-    public ResponseEntity<?> deleteCat(int id) throws CatCrudException  {
+    public void deleteCat(int id) {
 
         if (id <= 0) {
-            return ResponseEntity.badRequest().body("Invalid cat ID: " + id);
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid cat ID: " + id
+            );
         }
 
-        try {
+        boolean deleted = catDAO.DeleteCat(id);
 
-            catDAO.DeleteCat(id);
-            return ResponseEntity.ok().body("Cat deleted");
-
-        } catch (CatCrudException e) {
-            return ResponseEntity.internalServerError().body(e.getMessage());
+        if (!deleted) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Cat not found"
+            );
         }
     }
 
-    public CatImage getCatImage(int id){ return catDAO.getCatImage(id);}
+    public CatImage getCatImage(int id){
 
+        if (id <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid cat ID"
+            );
+        }
+
+        CatImage img = catDAO.getCatImage(id);
+
+        if (img == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Cat image not found"
+            );
+        }
+
+        return img;
+    }
 }
