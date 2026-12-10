@@ -45,7 +45,7 @@ public class BrowseCatsService {
 
     public void createCat(Cat cat) {
 
-        if (cat == null ||
+            if (cat == null ||
                 cat.getName() == null || cat.getName().isBlank() ||
                 cat.getBirthday() == null ||
                 cat.getGender() == null ||
@@ -67,7 +67,7 @@ public class BrowseCatsService {
 
     public void updateCat(int catid, Cat cat) {
 
-        if (catid <= 0 ||
+                if (catid <= 0 ||
                 cat == null ||
                 cat.getName() == null || cat.getName().isBlank() ||
                 cat.getBirthday() == null ||
@@ -83,6 +83,7 @@ public class BrowseCatsService {
                     "Invalid cat information"
             );
         }
+
 
         cat.setId(catid);
         boolean updated = catDAO.UpdateCat(cat);

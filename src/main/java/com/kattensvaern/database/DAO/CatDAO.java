@@ -78,7 +78,6 @@ public class CatDAO {
        return null;
    }
 
-
    public void CreateCat(Cat cat) throws CatCrudException {
         String sql = "INSERT INTO cats (name, birthday, gender, cat_type, located_in, description, availability) VALUES(?, ?, ?, ?, ?, ?, ?)";
 
@@ -110,6 +109,9 @@ public class CatDAO {
 
 
 
+    //update and delete needs to be boolean because if rows affected is 0 because id is wrong,
+    //then its not a database error but an input error
+    //in create, rows affected is really more of a safety check
 
     public boolean DeleteCat(int id) throws CatCrudException {
 
