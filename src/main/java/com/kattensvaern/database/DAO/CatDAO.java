@@ -52,11 +52,52 @@ public class CatDAO {
                     cats.add(mapRow(rs));
                 }
 
-        }catch (SQLException e){ e.printStackTrace();}
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
         return cats;
     }
 
+    public List<Cat> getAvailableCats(){
+        String sql = "SELECT " + COLUMNS + " FROM cats WHERE availability = 'LEDIG'";
 
+        List<Cat> cats = new ArrayList<>();
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while(rs.next()) {
+                cats.add(mapRow(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return cats;
+    }
+
+    public List<Cat> getUnavailableCats(){
+        String sql = "SELECT " + COLUMNS + " FROM cats WHERE availability IN ('ADOPTERET', 'RESERVERET')";
+
+        List<Cat> cats = new ArrayList<>();
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while(rs.next()) {
+                cats.add(mapRow(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return cats;
+    }
 
    public Cat findCatById(int id) {
        String sql = "SELECT " + COLUMNS + " FROM cats WHERE cat_id = ?";
@@ -75,14 +116,11 @@ public class CatDAO {
        return null;
    }
 
-
    public void CreateCat(Cat cat) throws CatCrudException {
         String sql = "INSERT INTO cats (name, birthday, gender, cat_type, located_in, description, availability) VALUES(?, ?, ?, ?, ?, ?, ?)";
 
        try (Connection conn = dataSource.getConnection();
            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-
 
                stmt.setString(1, cat.getName());
                stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
@@ -110,23 +148,15 @@ public class CatDAO {
            System.out.println(e.getMessage());
            throw new CatCrudException("failed to create cat");
        }
-   };
+   }
 
-
-
-
-
-
-    public void DeleteCat(int id) throws CatCrudException{
+    public void DeleteCat(int id) throws CatCrudException {
         String sql = "DELETE FROM cats WHERE cat_id = ?";
 
         try(Connection conn = dataSource.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-
-
             stmt.setInt(1, id);
-
 
             int rowsAffected = stmt.executeUpdate();
 
@@ -138,20 +168,13 @@ public class CatDAO {
             System.out.println(e.getMessage());
             throw new CatCrudException("failed to delete cat");
         }
-
-
-}
-
-
-
+    }
 
     public void UpdateCat(Cat cat) throws CatCrudException{
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
         try(Connection conn = dataSource.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-
 
             stmt.setString(1, cat.getName());
             stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
@@ -172,13 +195,7 @@ public class CatDAO {
             System.out.println(e.getMessage());
             throw new CatCrudException("failed to update cat");
         }
-
-    };
-
-
-
-
-
+    }
 
     public List<Cat> findCatsByOwnerEmail(String email) {
 
@@ -208,7 +225,6 @@ public class CatDAO {
             stmt.setString(1, email);
 
             try (ResultSet rs = stmt.executeQuery()) {
-
                 while (rs.next()) {
                     cats.add(mapRow(rs));
                 }
@@ -222,7 +238,6 @@ public class CatDAO {
 
         return cats;
     }
-
 
     public List<MedicalRecord> findMedicalRecordsByCatAndOwner(
             int catId, String email) {
@@ -288,13 +303,10 @@ public class CatDAO {
                             rs.getString("content_type"),
                             rs.getBytes("data")
                     );
-
                 }
             }
         } catch (SQLException e){ e.printStackTrace();}
 
         return null;
-
     }
-
 }

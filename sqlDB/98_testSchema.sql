@@ -17,6 +17,5 @@ CREATE TABLE NewsArticle(
     id SERIAL PRIMARY KEY,
     title varchar(100) NOT NULL,
     content TEXT NOT NULL, -- tror det er sådan man viser texten/nyhedsteksten
-    date DATE NOT NULL,
-    imageUrl varchar(500) -- vis billede
+    date DATE NOT NULL
 );                     

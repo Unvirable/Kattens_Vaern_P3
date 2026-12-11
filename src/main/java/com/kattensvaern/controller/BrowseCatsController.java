@@ -20,13 +20,23 @@ public class BrowseCatsController {
 
    private final BrowseCatsService browseCatsService;
 
-    public BrowseCatsController(BrowseCatsService browseCatsService) {
+   public BrowseCatsController(BrowseCatsService browseCatsService) {
         this.browseCatsService = browseCatsService;
     }
 
-    @GetMapping("/api/getCats")
-    public List<Cat> getCats(){
+   @GetMapping("/api/getCats")
+   public List<Cat> getCats(){
         return browseCatsService.getAllCats();
+    }
+
+   @GetMapping("/api/getAvailableCats")
+   public List<Cat> getAvailableCats(){
+        return browseCatsService.getAvailableCats();
+    }
+
+   @GetMapping("/api/getUnavailableCats")
+   public List<Cat> getUnavailableCats(){
+        return browseCatsService.getUnavailableCats();
     }
 
    @GetMapping("/api/findCatById")

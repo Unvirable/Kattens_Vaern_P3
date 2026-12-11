@@ -54,7 +54,6 @@ public class NewsController {
     @PostMapping("/api/news")
     public ResponseEntity<?> createNews(@RequestBody NewsArticle article) {
 
-
         try {
             return newsService.createNews(article);
 

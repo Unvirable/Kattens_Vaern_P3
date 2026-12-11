@@ -45,11 +45,6 @@ public class NewsDAO {
         return news;
     }
 
-
-
-
-
-
     // FIND NEWS BY ID
     public NewsArticle findNewsById(int id) throws NewsCrudException {
         String sql = "SELECT news_article_id, title, content, date_created, published_by FROM newsarticles WHERE news_article_id = ?";
@@ -154,8 +149,5 @@ public class NewsDAO {
             throw new NewsCrudException("Failed to update news");
         }
     }
-
-
-
 } 
 

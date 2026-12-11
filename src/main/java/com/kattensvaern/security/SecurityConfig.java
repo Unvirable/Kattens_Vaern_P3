@@ -37,6 +37,8 @@ public class SecurityConfig {
                 // Public pages and API endpoints
                 .requestMatchers(
                     "/api/getCats",
+                    "/api/getAvailableCats",
+                    "/api/getUnavailableCats",
                     "/api/getCatImage",
                     "/api/findCatById",
                     "/api/news",

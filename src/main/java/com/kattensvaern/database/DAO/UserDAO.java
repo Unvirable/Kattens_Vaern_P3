@@ -96,7 +96,6 @@ public class UserDAO {
         return null;
     }
 
-
     public record UserCredentials(
         int id,
         String email,

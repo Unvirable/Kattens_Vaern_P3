@@ -56,7 +56,6 @@ public class NewsService {
         } catch (NewsCrudException  e) {
             return ResponseEntity.internalServerError().body(e.getMessage());
         }
-
     }
 
     public ResponseEntity<?> updateNews(int id, NewsArticle article) {

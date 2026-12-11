@@ -12,7 +12,6 @@ describe('News API', () => {
         title: 'API test news article',
         content: 'This article was created by an automated API test.',
         date: '2026-12-02',
-        imageUrl: 'https://example.com/test-image.jpg',
         publishedBy: 'API Test',
         ...overrides
     });
@@ -67,7 +66,6 @@ describe('News API', () => {
                 expect(article).toHaveProperty('title');
                 expect(article).toHaveProperty('content');
                 expect(article).toHaveProperty('date');
-                expect(article).toHaveProperty('imageUrl');
                 expect(article).toHaveProperty('publishedBy');
             });
         });
@@ -82,7 +80,6 @@ describe('News API', () => {
             expect(response.body).toHaveProperty('title');
             expect(response.body).toHaveProperty('content');
             expect(response.body).toHaveProperty('date');
-            expect(response.body).toHaveProperty('imageUrl');
             expect(response.body).toHaveProperty('publishedBy');
         });
 
@@ -110,7 +107,6 @@ describe('News API', () => {
                 title: '',
                 content: '',
                 date: '2026-12-02',
-                imageUrl: 'https://example.com/test-image.jpg',
                 publishedBy: 'API Test'
             };
 
@@ -142,8 +138,7 @@ describe('News API', () => {
 
             const updatedArticle = createTestArticle({
                 title: 'Updated API test news article',
-                content: 'This article has been updated by an API test.',
-                imageUrl: 'https://example.com/updated-test-image.jpg'
+                content: 'This article has been updated by an API test.'
             });
 
             const response = await agent
@@ -195,6 +190,41 @@ describe('News API', () => {
                 .set(csrf.headerName, csrf.token);
 
             expect([200, 400, 404, 500]).toContain(response.status);
+        });
+
+
+        describe('PUT /api/news/{id} - DEBUG', () => {
+            test('should log request and full Jackson deserialization error', async () => {
+                const article = createTestArticle();
+
+                console.log('\n========== REQUEST DEBUG ==========');
+                console.log('Request URL:', '/api/news/999999');
+                console.log('Request JSON:', JSON.stringify(article, null, 2));
+                console.log('Article ID:', article.id);
+                console.log('Has ID property:', Object.hasOwn(article, 'id'));
+                console.log('Content-Type:', 'application/json');
+
+                const response = await agent
+                    .put('/api/news/999999')
+                    .set(csrf.headerName, csrf.token)
+                    .send(article);
+
+                console.log('\n========== RESPONSE DEBUG ==========');
+                console.log('Status:', response.status);
+                console.log('Response body:', JSON.stringify(response.body, null, 2));
+                console.log('Error message:', response.body.message);
+
+                if (response.body.trace) {
+                    console.log('\n========== FULL TRACE END ==========');
+                    console.log(response.body.trace.slice(-8000));
+                }
+
+                console.log('\n========== END DEBUG ==========\n');
+
+                // Temporary diagnostic assertion:
+                // Accept 404 (expected) or 400 (the error we're investigating).
+                expect([400, 404]).toContain(response.status);
+            });
         });
     });
 });

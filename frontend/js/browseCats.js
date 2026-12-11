@@ -1,8 +1,8 @@
 let cats;
 
-async function getCats() {
+async function getAvailableCats() {
     try {
-        const response = await fetch("http://localhost:8080/api/getCats")
+        const response = await fetch("http://localhost:8080/api/getAvailableCats")
 
         if (!response.ok) {
             throw new Error("Failed to fetch cats")

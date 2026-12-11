@@ -61,6 +61,68 @@ describe('Browse Cats API', () => {
         });
     });
 
+    describe('GET /api/getAvailableCats', () => {
+        test('Should return HTTP 200', async () => {
+            const response = await api.get('/api/getAvailableCats');
+
+            expect(response.status).toBe(200);
+        });
+
+        test('Should return a list of cats', async () => {
+            const response = await api.get('/api/getAvailableCats');
+
+            expect(Array.isArray(response.body)).toBe(true);
+        });
+
+        test('Should return cats with the expected properties', async () => {
+            const response = await api.get('/api/getAvailableCats');
+
+            expect(response.status).toBe(200);
+
+            response.body.forEach(cat => {
+                expect(cat).toHaveProperty('id');
+                expect(cat).toHaveProperty('name');
+                expect(cat).toHaveProperty('birthday');
+                expect(cat).toHaveProperty('gender');
+                expect(cat).toHaveProperty('catType');
+                expect(cat).toHaveProperty('description');
+                expect(cat).toHaveProperty('locatedIn');
+                expect(cat).toHaveProperty('availability');
+            });
+        });
+    });
+
+    describe('GET /api/getUnavailableCats', () => {
+        test('Should return HTTP 200', async () => {
+            const response = await api.get('/api/getUnavailableCats');
+
+            expect(response.status).toBe(200);
+        });
+
+        test('Should return a list of cats', async () => {
+            const response = await api.get('/api/getUnavailableCats');
+
+            expect(Array.isArray(response.body)).toBe(true);
+        });
+
+        test('Should return cats with the expected properties', async () => {
+            const response = await api.get('/api/getUnavailableCats');
+
+            expect(response.status).toBe(200);
+
+            response.body.forEach(cat => {
+                expect(cat).toHaveProperty('id');
+                expect(cat).toHaveProperty('name');
+                expect(cat).toHaveProperty('birthday');
+                expect(cat).toHaveProperty('gender');
+                expect(cat).toHaveProperty('catType');
+                expect(cat).toHaveProperty('description');
+                expect(cat).toHaveProperty('locatedIn');
+                expect(cat).toHaveProperty('availability');
+            });
+        });
+    });
+
     describe('GET /api/findCatById', () => {
         test('Should return HTTP 200 when finding an existing cat', async () => {
             if (cats.length === 0) return;

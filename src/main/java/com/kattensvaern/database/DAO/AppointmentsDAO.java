@@ -55,7 +55,7 @@ public class AppointmentsDAO {
                 return rs.getBoolean(1);
             }
 
-        }catch (SQLException e){
+        } catch (SQLException e){
             throw new RuntimeException("Failed to check if cat is booked",e);
         }
     }
@@ -76,7 +76,7 @@ public class AppointmentsDAO {
                 ));
 
             }
-        }catch (SQLException e){
+        } catch (SQLException e){
             throw new RuntimeException("Failed to fetch all appointments");
 
         }
@@ -112,5 +112,4 @@ public class AppointmentsDAO {
         return appointments;
 
     }
-
 }

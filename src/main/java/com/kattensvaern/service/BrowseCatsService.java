@@ -23,6 +23,14 @@ public class BrowseCatsService {
         return catDAO.getAllCats();
     }
 
+    public List<Cat> getAvailableCats() {
+        return catDAO.getAvailableCats();
+    }
+
+    public List<Cat> getUnavailableCats() {
+        return catDAO.getUnavailableCats();
+    }
+
     public Cat findCatById(int id){
         return catDAO.findCatById(id);
     }
