@@ -38,7 +38,7 @@ async function loadMyCats() {
             birthday.textContent = "Fødselsdato: " + cat.birthday;
 
             const location = document.createElement("p");
-            location.textContent = "Internat: " + cat.locatedIn;
+            location.textContent = "Internat: " + cat.locatedInLabel;
 
             const description = document.createElement("p");
             description.textContent = cat.description;

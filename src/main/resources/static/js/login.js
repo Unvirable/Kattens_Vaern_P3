@@ -13,6 +13,11 @@ async function setupLoginForm() {
         }
     }
 
+    // Show an error message after a failed login (redirected to ?error)
+    if (new URLSearchParams(window.location.search).has("error")) {
+        document.getElementById("loginError").hidden = false;
+    }
+
     const form = document.querySelector("#loginForm");
     const submitButton = form.querySelector('button[type="submit"]');
 

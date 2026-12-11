@@ -24,7 +24,7 @@ public class ProfileService {
         if(user == null){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Bruger findes ikke"
+                    "Brugeren findes ikke"
             );
         }
         return user.id();

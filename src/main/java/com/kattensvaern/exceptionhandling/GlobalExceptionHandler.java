@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An error occurred while handling cats.");
+                .body("En fejl er opstået. Handlingen blev ikke udført på katten.");
     }
 
     @ExceptionHandler(NewsCrudException.class)
@@ -37,7 +37,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An error occurred while handling news.");
+                .body("En fejl er opstået. Handlingen blev ikke udført på nyheden.");
     }
 
     @ExceptionHandler(AppointmentException.class)
@@ -54,7 +54,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An error occurred while handling appointments.");
+                .body("En fejl er opstået. Handlingen blev ikke udført på bookingen.");
     }
 
     @ExceptionHandler(UserException.class)
@@ -63,7 +63,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An error occurred while handling user information.");
+                .body("En fejl er opstået. Handlingen blev ikke udført på brugeren.");
     }
 
     @ExceptionHandler(Exception.class)
@@ -72,7 +72,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An unexpected error occurred.");
+                .body("En fejl er opstået!");
     }
 
 

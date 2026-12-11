@@ -102,31 +102,31 @@ VALUES
     (
         1,
         'Vaccination',
-        'First vaccination completed. Booster vaccination required.',
+        'Første vaccination gennemført. Der skal gives en boostervaccination.',
         '2026-12-15'
     ),
     (
         2,
-        'Health Check',
-        'General health examination completed. Cat is healthy.',
+        'Helbredstjek',
+        'Generel helbredsundersøgelse gennemført. Katten er sund og rask.',
         '2027-03-10'
     ),
     (
         3,
-        'Deworming',
-        'Routine deworming treatment administered.',
+        'Ormekur',
+        'Rutinemæssig ormekur givet.',
         '2026-12-01'
     ),
     (
         4,
-        'Dental Check',
-        'Dental examination completed. Minor tartar buildup observed.',
+        'Tandtjek',
+        'Tandundersøgelse gennemført. Der er lidt tandsten.',
         '2027-01-20'
     ),
     (
         5,
         'Vaccination',
-        'Annual vaccination completed.',
+        'Årlig vaccination gennemført.',
         '2027-05-15'
     );
 
@@ -151,18 +151,18 @@ INSERT INTO newsArticles
 (title, content, published_by)
 VALUES
     (
-        'New Cats Arrive at Aalborg Shelter',
-        'We are happy to announce that several new cats have arrived at our Aalborg shelter. All cats have received an initial health examination and are now looking for loving forever homes. Visit our shelter to meet your potential new family member.',
+        'Nye katte er ankommet til internatet i Aalborg',
+        'Vi er glade for at kunne fortælle, at flere nye katte er ankommet til vores internat i Aalborg. Alle kattene har fået en første helbredsundersøgelse og søger nu kærlige hjem for livet. Besøg vores internat og mød dit potentielle nye familiemedlem.',
         'Kattens Værn'
     ),
     (
-        'Why You Should Consider Adopting an Older Cat',
-        'Older cats can make wonderful companions. They are often calmer, have established personalities, and can adapt quickly to a loving home. By adopting an older cat, you are giving an animal a second chance at a happy life.',
+        'Derfor bør du overveje at adoptere en ældre kat',
+        'Ældre katte kan være vidunderlige følgesvende. De er ofte roligere, har en veletableret personlighed og kan hurtigt falde til i et kærligt hjem. Når du adopterer en ældre kat, giver du et dyr en ny chance for et lykkeligt liv.',
         'Kattens Værn'
     ),
     (
-        'Thank You to Our Amazing Volunteers',
-        'Our volunteers play an essential role in caring for the cats at our shelters. From feeding and cleaning to socialising cats and helping with adoptions, every contribution makes a difference. Thank you for your continued support!',
+        'Tak til vores fantastiske frivillige',
+        'Vores frivillige spiller en afgørende rolle i plejen af kattene på vores internater. Fra fodring og rengøring til socialisering af kattene og hjælp med adoptioner – ethvert bidrag gør en forskel. Tak for jeres fortsatte støtte!',
         'Kattens Værn'
     );
 

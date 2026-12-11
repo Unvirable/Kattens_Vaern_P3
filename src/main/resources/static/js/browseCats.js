@@ -50,7 +50,7 @@ function renderCats(cats){
             description.classList.add("SmallDescription")
 
             const button = document.createElement("button")
-            button.textContent = "Read more";
+            button.textContent = "Læs mere";
             button.classList.add("readMoreButton");
             button.addEventListener("click", () => {
                 window.location.href = `individualCatInfo.html?id=${cat.id}`

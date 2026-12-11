@@ -26,7 +26,7 @@ public class ProfileController {
                 !authentication.isAuthenticated()) {
             throw new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED,
-                "You must be logged in"
+                "Du skal være logget ind"
             );
         }
 
@@ -37,7 +37,7 @@ public class ProfileController {
         if (profile == null) {
             throw new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
-                "Profile not found"
+                "Profilen blev ikke fundet"
             );
         }
 

@@ -37,7 +37,7 @@ public class BrowseCatsService {
         if (id <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat ID"
+                    "Ugyldigt kat-id"
             );
         }
 
@@ -46,7 +46,7 @@ public class BrowseCatsService {
         if (cat == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat not found"
+                    "Katten blev ikke fundet"
             );
         }
 
@@ -66,14 +66,14 @@ public class BrowseCatsService {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat information"
+                    "Ugyldige katteoplysninger"
             );
         }
 
         catDAO.CreateCat(cat);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of(
-                        "message", "News article created",
+                        "message", "Katten er oprettet",
                         "id", cat.getId()
                 ));
     }
@@ -94,14 +94,14 @@ public class BrowseCatsService {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat information"
+                    "Ugyldige katteoplysninger"
             );
         }
 
         if (catDAO.findCatById(catid) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat not found"
+                    "Katten blev ikke fundet"
             );
         }
 
@@ -114,14 +114,14 @@ public class BrowseCatsService {
         if (id <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat ID: " + id
+                    "Ugyldigt kat-id: " + id
             );
         }
 
         if (catDAO.findCatById(id) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat not found"
+                    "Katten blev ikke fundet"
             );
         }
 
@@ -133,7 +133,7 @@ public class BrowseCatsService {
         if (id <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat ID"
+                    "Ugyldigt kat-id"
             );
         }
 
@@ -142,7 +142,7 @@ public class BrowseCatsService {
         if (img == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat image not found"
+                    "Billedet af katten blev ikke fundet"
             );
         }
 

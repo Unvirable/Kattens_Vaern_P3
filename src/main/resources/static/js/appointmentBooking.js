@@ -52,7 +52,7 @@ async function loadCatName() {
             // Create calendar day
             const button = document.createElement("div");
 
-            button.textContent = date.toLocaleDateString("en", {
+            button.textContent = date.toLocaleDateString("da-DK", {
                 weekday: "short",
                 day: "numeric",
                 month: "short"
