@@ -142,7 +142,7 @@ public class CatDAO {
                if (generatedKeys.next()) {
                    cat.setId(generatedKeys.getInt(1));
                } else {
-                   throw new NewsCrudException("Failed to retrieve generated news ID");
+                   throw new NewsCrudException("Failed to retrieve generated cat ID");
                }
            }
 
@@ -159,10 +159,6 @@ public class CatDAO {
             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
-
-            int rowsAffected = stmt.executeUpdate();
-
-            return rowsAffected > 0;
 
         } catch (SQLException e) {
 

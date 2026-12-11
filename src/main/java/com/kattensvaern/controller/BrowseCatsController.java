@@ -46,13 +46,8 @@ public class BrowseCatsController {
 
    // we are returning a ResponseEntity back as HTTP
    @PostMapping("/api/cats")
-   public ResponseEntity<String> createCat(@RequestBody Cat cat) {
-
-       browseCatsService.createCat(cat);
-
-       return ResponseEntity
-               .status(HttpStatus.CREATED)
-               .body("Cat created");
+   public ResponseEntity<?> createCat(@RequestBody Cat cat) {
+       return browseCatsService.createCat(cat);
    }
 
     @PutMapping("/api/cats/{id}")
@@ -71,5 +66,14 @@ public class BrowseCatsController {
         browseCatsService.deleteCat(id);
 
         return ResponseEntity.ok("Cat deleted");
+    }
+
+    @GetMapping("/api/getCatImage")
+    public ResponseEntity<byte[]> getCatImage(@RequestParam int id){
+        CatImage img = browseCatsService.getCatImage(id);
+
+        if(img == null){return ResponseEntity.notFound().build();}
+
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(img.contentType())).body((img.data()));
     }
 }

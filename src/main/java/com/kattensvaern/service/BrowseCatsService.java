@@ -4,6 +4,7 @@ import com.kattensvaern.database.DAO.CatDAO;
 import com.kattensvaern.database.models.Cat;
 import org.springframework.http.HttpStatus;
 import com.kattensvaern.database.models.CatImage;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -52,9 +53,9 @@ public class BrowseCatsService {
         return cat;
     }
 
-    public void createCat(Cat cat) {
+    public ResponseEntity<?> createCat(Cat cat) {
         if (cat == null ||
-            cat.getName() == null || cat.getName().isBlank() ||
+            cat.getName() == null || cat.getName().isBlank() || cat.getName().length() > 50 ||
             cat.getBirthday() == null ||
             cat.getGender() == null ||
             cat.getCatType() == null ||
@@ -70,6 +71,11 @@ public class BrowseCatsService {
         }
 
         catDAO.CreateCat(cat);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Map.of(
+                        "message", "News article created",
+                        "id", cat.getId()
+                ));
     }
 
 
@@ -92,16 +98,15 @@ public class BrowseCatsService {
             );
         }
 
-
-        cat.setId(catid);
-        boolean updated = catDAO.UpdateCat(cat);
-
-        if (!updated) {
+        if (catDAO.findCatById(catid) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Cat not found"
             );
         }
+
+        cat.setId(catid);
+        catDAO.UpdateCat(cat);
     }
 
     public void deleteCat(int id) {
@@ -113,14 +118,14 @@ public class BrowseCatsService {
             );
         }
 
-        boolean deleted = catDAO.DeleteCat(id);
-
-        if (!deleted) {
+        if (catDAO.findCatById(id) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Cat not found"
             );
         }
+
+        catDAO.DeleteCat(id);
     }
 
     public CatImage getCatImage(int id){

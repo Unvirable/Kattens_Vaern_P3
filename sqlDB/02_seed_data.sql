@@ -9,7 +9,7 @@ VALUES
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-     ('user', '$2a$12$b4nE4W/t/Ggqf9Aqj3MbtumFvAm0lnckXXNvh5Z1QAaF5AqHBkI8O');
+     ('user', '$2a$12$lEJZZ6CJqlIWHluoJmUuReIMi1fEGGUlI5lnrT62PBklk.bdw7gfa');
 
 
 -- =============================================
@@ -23,8 +23,8 @@ VALUES
     (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', '1999-07-22', 'Vesterbro 45, 9000 Aalborg'),
     (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', '2002-11-05', 'Algade 18, 9000 Aalborg'),
     (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', '1985-05-30', 'Boulevarden 22, 9000 Aalborg'),
-    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg');
-    (6, 'API Test User', 'api.test@example.com', '+4599999999', 1997-09-18, 'Testvej 1, 9000 Aalborg');
+    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg'),
+    (6, 'API Test User', 'api.test@example.com', '+4599999999', '1997-09-18', 'Testvej 1, 9000 Aalborg');
 
 
 -- =============================================

@@ -24,6 +24,10 @@ describe('Browse Cats API', () => {
                 [csrf.parameterName]: csrf.token
             });
 
+        console.log('Login status:', loginResponse.status);
+        console.log('Login redirect:', loginResponse.headers.location);
+        console.log('Login response:', loginResponse.text);
+
         expect(loginResponse.status).toBe(302);
 
         csrf = (await agent.get('/api/csrf')).body;
@@ -282,9 +286,17 @@ describe('Browse Cats API', () => {
         test('Should return HTTP 404 when the cat image does not exist', async () => {
             const response = await api
                 .get('/api/getCatImage')
-                .query({ id: -99999 });
+                .query({ id: 99999 });
 
             expect(response.status).toBe(404);
+        });
+
+        test('Should return HTTP 400 when the cat image is impossible', async () => {
+            const response = await api
+                .get('/api/getCatImage')
+                .query({ id: -1 });
+
+            expect(response.status).toBe(400);
         });
     });
 });
