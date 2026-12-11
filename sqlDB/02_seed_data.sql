@@ -2,13 +2,14 @@
 -- USERS
 -- =============================================
 
-INSERT INTO users (user_type, password_hash)
+INSERT INTO users (user_type, password_hash) 
 VALUES
      ('admin', '$2a$10$Ws9vpJXcqkBxgZnoCAApAuqIvknUVjZtRCF7Ls29DhP/9b21H3/ky'),
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
      ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu');
+     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
+     ('user', '$2a$12$lEJZZ6CJqlIWHluoJmUuReIMi1fEGGUlI5lnrT62PBklk.bdw7gfa');
 
 
 -- =============================================
@@ -22,7 +23,8 @@ VALUES
     (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', '1999-07-22', 'Vesterbro 45, 9000 Aalborg'),
     (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', '2002-11-05', 'Algade 18, 9000 Aalborg'),
     (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', '1985-05-30', 'Boulevarden 22, 9000 Aalborg'),
-    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg');
+    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg'),
+    (6, 'API Test User', 'api.test@example.com', '+4599999999', '1997-09-18', 'Testvej 1, 9000 Aalborg');
 
 
 -- =============================================
@@ -36,7 +38,8 @@ VALUES
     (TRUE, 'KV-2024-002', 2),
     (TRUE, 'KV-2024-003', 3),
     (FALSE, 'KV-2024-004', 4),
-    (TRUE, 'KV-2024-005', 5);
+    (TRUE, 'KV-2024-005', 5),
+    (TRUE, 'KV-2024-006', 6);
 
 
 -- =============================================

@@ -40,21 +40,15 @@ public class NewsController {
     }
 
     @PostMapping("/api/news")
-    public ResponseEntity<String> createNews(@RequestBody NewsArticle article) {
-
-        newsService.createNews(article);
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body("News article created");
+    public ResponseEntity<?> createNews(@RequestBody NewsArticle article) {
+        return newsService.createNews(article);
     }
 
     @PutMapping("/api/news/{id}")
-    public ResponseEntity<String> updateNews(
-            @PathVariable int id,
-            @RequestBody NewsArticle article) {
-
-        newsService.updateNews(id, article);
+    public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
+        if (newsService.findNewsById(id) == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");
+        }
 
         return ResponseEntity.ok("News article updated");
     }

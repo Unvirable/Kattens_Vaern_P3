@@ -28,6 +28,4 @@ public class MyCatService {
 
         return catDAO.findMedicalRecordsByCatAndOwner(catId, email);
     }
-
-
 }

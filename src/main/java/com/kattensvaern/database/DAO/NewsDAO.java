@@ -45,11 +45,6 @@ public class NewsDAO {
         return news;
     }
 
-
-
-
-
-
     // FIND NEWS BY ID
     public NewsArticle findNewsById(int id) throws NewsCrudException {
         String sql = "SELECT news_article_id, title, content, date_created, published_by FROM newsarticles WHERE news_article_id = ?";
@@ -82,7 +77,7 @@ public class NewsDAO {
         String sql = "INSERT INTO newsarticles (title, content, published_by) VALUES (?, ?, ?)";
 
         try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, article.getTitle());
             stmt.setString(2, article.getContent());
@@ -93,6 +88,14 @@ public class NewsDAO {
 
             if (rowsAffected == 0) {
                 throw new NewsCrudException("Failed to create news");
+            }
+
+            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    article.setId(generatedKeys.getInt(1));
+                } else {
+                    throw new NewsCrudException("Failed to retrieve generated news ID");
+                }
             }
 
         } catch (SQLException e) {

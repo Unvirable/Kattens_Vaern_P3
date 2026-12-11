@@ -1,6 +1,7 @@
 package com.kattensvaern.database.DAO;
 
 import com.kattensvaern.customExceptions.CatCrudException;
+import com.kattensvaern.customExceptions.NewsCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.database.models.CatImage;
 import com.kattensvaern.database.models.enums.*;
@@ -51,13 +52,52 @@ public class CatDAO {
                     cats.add(mapRow(rs));
                 }
 
-        }catch (SQLException e){
-            throw new CatCrudException("Failed to retrieve cats.", e);
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+
         return cats;
     }
 
+    public List<Cat> getAvailableCats(){
+        String sql = "SELECT " + COLUMNS + " FROM cats WHERE availability = 'LEDIG'";
 
+        List<Cat> cats = new ArrayList<>();
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while(rs.next()) {
+                cats.add(mapRow(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return cats;
+    }
+
+    public List<Cat> getUnavailableCats(){
+        String sql = "SELECT " + COLUMNS + " FROM cats WHERE availability IN ('ADOPTERET', 'RESERVERET')";
+
+        List<Cat> cats = new ArrayList<>();
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while(rs.next()) {
+                cats.add(mapRow(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return cats;
+    }
 
    public Cat findCatById(int id) {
        String sql = "SELECT " + COLUMNS + " FROM cats WHERE cat_id = ?";
@@ -82,17 +122,15 @@ public class CatDAO {
         String sql = "INSERT INTO cats (name, birthday, gender, cat_type, located_in, description, availability) VALUES(?, ?, ?, ?, ?, ?, ?)";
 
        try (Connection conn = dataSource.getConnection();
-           PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-
+           PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
                stmt.setString(1, cat.getName());
                stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
-               stmt.setObject(3, cat.getGender());
-               stmt.setObject(4, cat.getCatType());
-               stmt.setObject(5, cat.getLocatedIn());
+               stmt.setObject(3, cat.getGender().name());
+               stmt.setObject(4, cat.getCatType().name());
+               stmt.setObject(5, cat.getLocatedIn().name());
                stmt.setString(6, cat.getDescription());
-               stmt.setObject(7, cat.getAvailability());
+               stmt.setObject(7, cat.getAvailability().name());
 
            int rowsAffected = stmt.executeUpdate();
 
@@ -100,31 +138,27 @@ public class CatDAO {
                throw new CatCrudException("failed to create cat");
            }
 
-       } catch (SQLException e) {
-           throw new CatCrudException("Failed to create cat.", e);
+           try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+               if (generatedKeys.next()) {
+                   cat.setId(generatedKeys.getInt(1));
+               } else {
+                   throw new NewsCrudException("Failed to retrieve generated cat ID");
+               }
+           }
+
+       } catch (SQLException e){
+           System.out.println(e.getMessage());
+           throw new CatCrudException("failed to create cat");
        }
-   };
+   }
 
-
-
-
-
-    //update and delete needs to be boolean because if rows affected is 0 because id is wrong,
-    //then its not a database error but an input error
-    //in create, rows affected is really more of a safety check
-
-    public boolean DeleteCat(int id) throws CatCrudException {
-
+    public void DeleteCat(int id) throws CatCrudException {
         String sql = "DELETE FROM cats WHERE cat_id = ?";
 
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
-
-            int rowsAffected = stmt.executeUpdate();
-
-            return rowsAffected > 0;
 
         } catch (SQLException e) {
 
@@ -132,38 +166,31 @@ public class CatDAO {
         }
     }
 
-
-
-
-    public boolean UpdateCat(Cat cat) throws CatCrudException {
-
+    public void UpdateCat(Cat cat) throws CatCrudException {
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, cat.getName());
             stmt.setDate(2, java.sql.Date.valueOf(cat.getBirthday()));
-            stmt.setObject(3, cat.getGender());
-            stmt.setObject(4, cat.getCatType());
-            stmt.setObject(5, cat.getLocatedIn());
+            stmt.setObject(3, cat.getGender().name());
+            stmt.setObject(4, cat.getCatType().name());
+            stmt.setObject(5, cat.getLocatedIn().name());
             stmt.setString(6, cat.getDescription());
-            stmt.setObject(7, cat.getAvailability());
+            stmt.setObject(7, cat.getAvailability().name());
             stmt.setInt(8, cat.getId());
 
             int rowsAffected = stmt.executeUpdate();
 
-            return rowsAffected > 0;
+            if (rowsAffected == 0) {
+                throw new CatCrudException("failed to update cat");
+            }
 
-        } catch (SQLException e) {
-
-            throw new CatCrudException("Failed to update cat.", e);
+        } catch (SQLException e){
+            throw new CatCrudException("failed to update cat");
         }
     }
-
-
-
-
 
     public List<Cat> findCatsByOwnerEmail(String email) {
 
@@ -193,7 +220,6 @@ public class CatDAO {
             stmt.setString(1, email);
 
             try (ResultSet rs = stmt.executeQuery()) {
-
                 while (rs.next()) {
                     cats.add(mapRow(rs));
                 }
@@ -207,7 +233,6 @@ public class CatDAO {
 
         return cats;
     }
-
 
     public List<MedicalRecord> findMedicalRecordsByCatAndOwner(
             int catId, String email) {
@@ -273,7 +298,6 @@ public class CatDAO {
                             rs.getString("content_type"),
                             rs.getBytes("data")
                     );
-
                 }
             }
         } catch (SQLException e) {
@@ -281,7 +305,5 @@ public class CatDAO {
         }
 
         return null;
-
     }
-
 }

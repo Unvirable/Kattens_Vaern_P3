@@ -1,5 +1,7 @@
 package com.kattensvaern.database.models;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 import java.time.LocalDate;
 
 public class NewsArticle {
@@ -8,20 +10,20 @@ public class NewsArticle {
     private String title;
     private String content;
     private LocalDate date;
-    private String imageUrl;
     private String publishedBy;
 
+    public NewsArticle() {
+    }
 
-    public NewsArticle(int id, String title, String content, LocalDate date, String publishedBy, String imageUrl) {
+    public NewsArticle(int id, String title, String content, LocalDate date, String publishedBy) {
         this.id = id;
         this.title = title;
         this.content = content;
         this.date = date;
         this.publishedBy = publishedBy;
-        this.imageUrl = imageUrl;
     }
-    public NewsArticle(int id, String title, String content, LocalDate date, String publishedBy) {
-        this.id = id;
+
+    public NewsArticle(String title, String content, LocalDate date, String publishedBy) {
         this.title = title;
         this.content = content;
         this.date = date;
@@ -44,10 +46,6 @@ public class NewsArticle {
         return date;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
     public String getPublishedBy() {
         return publishedBy;
     }
@@ -66,10 +64,6 @@ public class NewsArticle {
 
     public void setDate(LocalDate date) {
         this.date = date;
-    }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
     }
 
     public void setPublishedBy(String publishedBy) {

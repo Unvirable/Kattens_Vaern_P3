@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class NewsService {
@@ -43,15 +44,15 @@ public class NewsService {
 
         return article;
     }
-    public void createNews(NewsArticle article) {
-
+  
+    public ResponseEntity<?> createNews(NewsArticle article) {
         if (article == null ||
-                article.getTitle() == null ||
-                article.getTitle().isBlank() ||
-                article.getPublishedBy() == null ||
-                article.getPublishedBy().isBlank() ||
-                article.getContent() == null ||
-                article.getContent().isBlank()) {
+            article.getTitle() == null ||
+            article.getTitle().isBlank() ||
+            article.getPublishedBy() == null ||
+            article.getPublishedBy().isBlank() ||
+            article.getContent() == null ||
+            article.getContent().isBlank()) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -60,6 +61,11 @@ public class NewsService {
         }
 
         newsDAO.CreateNews(article);
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(Map.of(
+                "message", "News article created",
+                "id", article.getId()
+            ));
     }
 
     public void updateNews(int id, NewsArticle article) {
@@ -109,6 +115,4 @@ public class NewsService {
             );
         }
     }
-
-
 }

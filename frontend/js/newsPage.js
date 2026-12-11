@@ -21,15 +21,6 @@ async function loadNews() {
             const articleElement = document.createElement("div");
             articleElement.classList.add("newsArticle");
 
-            // Billede
-            if (article.imageUrl) {
-                const image = document.createElement("img");
-                image.src = article.imageUrl;
-                image.alt = article.title;
-                image.classList.add("newsImage");
-                articleElement.appendChild(image);
-            }
-
             // Overskrift
             const title = document.createElement("h2");
             title.textContent = article.title;

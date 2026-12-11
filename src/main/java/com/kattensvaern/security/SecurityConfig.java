@@ -38,6 +38,8 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/error",
                     "/api/getCats",
+                    "/api/getAvailableCats",
+                    "/api/getUnavailableCats",
                     "/api/getCatImage",
                     "/api/findCatById",
                     "/api/news",

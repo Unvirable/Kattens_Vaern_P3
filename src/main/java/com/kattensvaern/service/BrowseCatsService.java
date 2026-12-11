@@ -4,10 +4,12 @@ import com.kattensvaern.database.DAO.CatDAO;
 import com.kattensvaern.database.models.Cat;
 import org.springframework.http.HttpStatus;
 import com.kattensvaern.database.models.CatImage;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 //Talks with CatDAO
 @Service
@@ -20,6 +22,14 @@ public class BrowseCatsService {
 
     public List<Cat> getAllCats(){
         return catDAO.getAllCats();
+    }
+
+    public List<Cat> getAvailableCats() {
+        return catDAO.getAvailableCats();
+    }
+
+    public List<Cat> getUnavailableCats() {
+        return catDAO.getUnavailableCats();
     }
 
     public Cat findCatById(int id){
@@ -43,17 +53,16 @@ public class BrowseCatsService {
         return cat;
     }
 
-    public void createCat(Cat cat) {
-
-            if (cat == null ||
-                cat.getName() == null || cat.getName().isBlank() ||
-                cat.getBirthday() == null ||
-                cat.getGender() == null ||
-                cat.getCatType() == null ||
-                cat.getDescription() == null ||
-                cat.getDescription().isBlank() ||
-                cat.getLocatedIn() == null ||
-                cat.getAvailability() == null) {
+    public ResponseEntity<?> createCat(Cat cat) {
+        if (cat == null ||
+            cat.getName() == null || cat.getName().isBlank() || cat.getName().length() > 50 ||
+            cat.getBirthday() == null ||
+            cat.getGender() == null ||
+            cat.getCatType() == null ||
+            cat.getDescription() == null ||
+            cat.getDescription().isBlank() ||
+            cat.getLocatedIn() == null ||
+            cat.getAvailability() == null) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -62,21 +71,26 @@ public class BrowseCatsService {
         }
 
         catDAO.CreateCat(cat);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Map.of(
+                        "message", "News article created",
+                        "id", cat.getId()
+                ));
     }
 
 
     public void updateCat(int catid, Cat cat) {
 
-                if (catid <= 0 ||
-                cat == null ||
-                cat.getName() == null || cat.getName().isBlank() ||
-                cat.getBirthday() == null ||
-                cat.getGender() == null ||
-                cat.getCatType() == null ||
-                cat.getLocatedIn() == null ||
-                cat.getDescription() == null ||
-                cat.getDescription().isBlank() ||
-                cat.getAvailability() == null) {
+        if (catid <= 0 ||
+            cat == null ||
+            cat.getName() == null || cat.getName().isBlank() ||
+            cat.getBirthday() == null ||
+            cat.getGender() == null ||
+            cat.getCatType() == null ||
+            cat.getLocatedIn() == null ||
+            cat.getDescription() == null ||
+            cat.getDescription().isBlank() ||
+            cat.getAvailability() == null) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -84,16 +98,15 @@ public class BrowseCatsService {
             );
         }
 
-
-        cat.setId(catid);
-        boolean updated = catDAO.UpdateCat(cat);
-
-        if (!updated) {
+        if (catDAO.findCatById(catid) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Cat not found"
             );
         }
+
+        cat.setId(catid);
+        catDAO.UpdateCat(cat);
     }
 
     public void deleteCat(int id) {
@@ -105,14 +118,14 @@ public class BrowseCatsService {
             );
         }
 
-        boolean deleted = catDAO.DeleteCat(id);
-
-        if (!deleted) {
+        if (catDAO.findCatById(id) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Cat not found"
             );
         }
+
+        catDAO.DeleteCat(id);
     }
 
     public CatImage getCatImage(int id){
