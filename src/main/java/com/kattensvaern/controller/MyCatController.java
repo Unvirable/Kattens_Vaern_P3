@@ -36,7 +36,7 @@ public class MyCatController {
                 !authentication.isAuthenticated()) {
             throw new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED,
-                "You must be logged in"
+                "Du skal være logget ind"
             );
         }
 
@@ -55,14 +55,14 @@ public class MyCatController {
                 !authentication.isAuthenticated()) {
             throw new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED,
-                "You must be logged in"
+                "Du skal være logget ind"
             );
         }
 
         if (browseCatService.findCatById(catId) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat not found"
+                    "Katten blev ikke fundet"
             );
         }
 
@@ -71,7 +71,7 @@ public class MyCatController {
         if (myCatService.getCatsByOwnerEmail(email).stream().noneMatch(cat -> cat.getId() == catId)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "You do not have permission to view this cat's medical records"
+                    "Du har ikke adgang til denne kats sundhedsjournal"
             );
         }
 

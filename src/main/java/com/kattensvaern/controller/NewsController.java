@@ -47,10 +47,10 @@ public class NewsController {
     @PutMapping("/api/news/{id}")
     public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
         if (newsService.findNewsById(id) == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("News article not found");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Nyheden blev ikke fundet");
         }
 
-        return ResponseEntity.ok("News article updated");
+        return ResponseEntity.ok("Nyheden er opdateret");
     }
 
     @DeleteMapping("/api/news/{id}")
@@ -58,7 +58,7 @@ public class NewsController {
 
         newsService.deleteNews(id);
 
-        return ResponseEntity.ok("News article deleted");
+        return ResponseEntity.ok("Nyheden er slettet");
     }
 
 }

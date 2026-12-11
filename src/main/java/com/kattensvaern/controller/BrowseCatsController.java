@@ -57,7 +57,7 @@ public class BrowseCatsController {
 
         browseCatsService.updateCat(id, cat);
 
-        return ResponseEntity.ok("Cat updated");
+        return ResponseEntity.ok("Katten er opdateret");
     }
 
     @DeleteMapping("/api/cats/{id}")
@@ -65,7 +65,7 @@ public class BrowseCatsController {
 
         browseCatsService.deleteCat(id);
 
-        return ResponseEntity.ok("Cat deleted");
+        return ResponseEntity.ok("Katten er slettet");
     }
 
     @GetMapping("/api/getCatImage")

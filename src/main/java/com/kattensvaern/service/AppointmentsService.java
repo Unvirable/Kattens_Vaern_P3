@@ -30,14 +30,14 @@ public class AppointmentsService {
         if (catId <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid cat ID"
+                    "Ugyldigt kat-id"
             );
         }
 
         if (catDAO.findCatById(catId) == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Cat not found"
+                    "Katten blev ikke fundet"
             );
         }
     }

@@ -29,7 +29,7 @@ public class NewsService {
         if (id <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid news ID"
+                    "Ugyldigt nyheds-id"
             );
         }
 
@@ -38,7 +38,7 @@ public class NewsService {
         if (article == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "News article not found"
+                    "Nyheden blev ikke fundet"
             );
         }
 
@@ -56,14 +56,14 @@ public class NewsService {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid news article"
+                    "Ugyldig nyhed"
             );
         }
 
         newsDAO.CreateNews(article);
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(Map.of(
-                "message", "News article created",
+                "message", "Nyheden er oprettet",
                 "id", article.getId()
             ));
     }
@@ -81,7 +81,7 @@ public class NewsService {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid news information"
+                    "Ugyldige nyhedsoplysninger"
             );
         }
 
@@ -92,7 +92,7 @@ public class NewsService {
         if (!updated) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "News article not found"
+                    "Nyheden blev ikke fundet"
             );
         }
     }
@@ -102,7 +102,7 @@ public class NewsService {
         if (id <= 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid news ID"
+                    "Ugyldigt nyheds-id"
             );
         }
 
@@ -111,7 +111,7 @@ public class NewsService {
         if (!deleted) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "News article not found"
+                    "Nyheden blev ikke fundet"
             );
         }
     }
