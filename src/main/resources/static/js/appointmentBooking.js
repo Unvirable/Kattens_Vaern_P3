@@ -10,14 +10,16 @@ async function loadCatName() {
     try {
         const response = await fetch(`/api/findCatById?id=${encodeURIComponent(id)}`)
         if (!response.ok) {
-            throw new Error("Cat doesnt exist in database")
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente katten.");
         }
         const cat = await response.json();
         console.log(cat)
         const catName = document.getElementById("catName")
         catName.textContent = "Book møde med " + cat.name;
     } catch (error) {
-        console.error("Error", error)
+        console.error("Error", error);
+        document.getElementById("catName").textContent = error.message;
     }
 }
 
@@ -80,8 +82,8 @@ async function loadCatName() {
         try {
             const response = await fetch(`/api/getTimeslotsForCat?catId=${catId}&date=${date}`);
             if (!response.ok) {
-                throw new Error("Failed to fetch times");
-            }
+                const errorMessage = await response.text();
+                throw new Error(errorMessage || "Kunne ikke hente ledige tider.");            }
             const slots = await response.json();
 
             if (slots.length === 0) {
@@ -102,6 +104,7 @@ async function loadCatName() {
             });
         } catch (error) {
             console.error("error", error);
+            timesContainer.textContent = error.message;
         }
     }
 
@@ -129,7 +132,8 @@ async function loadCatName() {
             return;
         }
         if (!response.ok) {
-            alert("Booking kunne ikke oprettes. Prøv en anden dag eller tid.");
+            const errorMessage = await response.text();
+            alert(errorMessage || "Booking kunne ikke oprettes.");
             return;
         }
 

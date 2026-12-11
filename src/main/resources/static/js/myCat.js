@@ -13,7 +13,8 @@ async function loadMyCats() {
         }
 
         if (!response.ok) {
-            throw new Error("Could not retrieve adopted cats");
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente dine katte.");
         }
 
         const cats = await response.json();
@@ -61,8 +62,15 @@ async function loadMyCats() {
                     `/api/mycats/${cat.id}/medical-records`
                 );
 
+                if (medicalResponse.redirected &&
+                    medicalResponse.url.includes("/login")) {
+                    window.location.replace("/html/loginPage.html");
+                    return;
+                }
+
                 if (!medicalResponse.ok) {
-                    throw new Error("Could not retrieve medical records");
+                    const errorMessage = await medicalResponse.text();
+                    throw new Error(errorMessage || "Kunne ikke hente sundhedsoplysninger.");
                 }
 
                 const records = await medicalResponse.json();
@@ -96,9 +104,7 @@ async function loadMyCats() {
 
             } catch (error) {
                 console.error("Medical records error:", error);
-
-                medicalContainer.textContent =
-                    "Kunne ikke indlæse sundhedsoplysninger.";
+                medicalContainer.textContent = error.message;
             }
 
             container.appendChild(catSection);
@@ -106,7 +112,7 @@ async function loadMyCats() {
 
     } catch (error) {
         console.error("My Cat error:", error);
-        container.textContent = "Kunne ikke indlæse dine katte.";
+        container.textContent = error.message;
     }
 }
 
