@@ -167,6 +167,8 @@ public class CatDAO {
         }
     }
 
+    //its boolean cuz we are checking fx id, in service we only check if id is null or not,
+    // not if the id actually belongs to a specific cat
     public boolean UpdateCat(Cat cat) {
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
