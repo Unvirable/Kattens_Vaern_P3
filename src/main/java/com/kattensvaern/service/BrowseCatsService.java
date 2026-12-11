@@ -82,9 +82,11 @@ public class BrowseCatsService {
     public void updateCat(int catid, Cat cat) {
 
         if (catid <= 0 ||
-            cat == null ||
-            cat.getName() == null || cat.getName().isBlank() ||
-            cat.getBirthday() == null ||
+                cat == null ||
+                cat.getName() == null ||
+                cat.getName().isBlank() ||
+                cat.getName().length() > 50 ||
+                cat.getBirthday() == null ||
             cat.getGender() == null ||
             cat.getCatType() == null ||
             cat.getLocatedIn() == null ||
@@ -98,15 +100,17 @@ public class BrowseCatsService {
             );
         }
 
-        if (catDAO.findCatById(catid) == null) {
+
+        cat.setId(catid);
+
+        boolean updated = catDAO.UpdateCat(cat);
+
+        if (!updated) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Katten blev ikke fundet"
             );
         }
-
-        cat.setId(catid);
-        catDAO.UpdateCat(cat);
     }
 
     public void deleteCat(int id) {
@@ -118,14 +122,15 @@ public class BrowseCatsService {
             );
         }
 
-        if (catDAO.findCatById(id) == null) {
+
+        boolean deleted = catDAO.DeleteCat(id);
+
+        if (!deleted) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Katten blev ikke fundet"
             );
         }
-
-        catDAO.DeleteCat(id);
     }
 
     public CatImage getCatImage(int id){

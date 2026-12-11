@@ -3,7 +3,8 @@ async function loadNews() {
         const response = await fetch("/api/news");
 
         if (!response.ok) {
-            throw new Error("Kunne ikke hente nyheder");
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente nyheder.");
         }
 
         const news = await response.json();
@@ -62,6 +63,7 @@ async function loadNews() {
 
     } catch (error) {
         console.error("Fejl ved hentning af nyheder:", error);
+        document.getElementById("newsContainer").textContent = error.message;
     }
 } //Billederne vises først, når der er gemt billedadresser i databasen btw. 
 // Den henter alle nyheder fra databasen og viser deres overskrift, dato og tekst på hjemmesiden.

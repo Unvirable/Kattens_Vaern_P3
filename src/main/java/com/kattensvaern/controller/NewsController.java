@@ -45,10 +45,11 @@ public class NewsController {
     }
 
     @PutMapping("/api/news/{id}")
-    public ResponseEntity<?> updateNews(@PathVariable int id, @RequestBody NewsArticle article) {
-        if (newsService.findNewsById(id) == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Nyheden blev ikke fundet");
-        }
+    public ResponseEntity<String> updateNews(
+            @PathVariable int id,
+            @RequestBody NewsArticle article) {
+
+        newsService.updateNews(id, article);
 
         return ResponseEntity.ok("Nyheden er opdateret");
     }

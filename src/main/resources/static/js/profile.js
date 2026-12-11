@@ -3,7 +3,8 @@ async function loadProfile() {
         const response = await fetch("/api/profile");
 
         if (!response.ok) {
-            throw new Error("Could not load profile");
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente profilen.");
         }
 
         const profile = await response.json();
@@ -32,53 +33,62 @@ async function loadProfile() {
         console.error("Profile error:", error);
 
         document.getElementById("profileName").textContent =
-            "Kunne ikke indlæse profil";
+            error.message;
     }
 }
 
-async function loadAppointments(){
-
-    const response = await fetch("/api/getAppointmentsById");
-    if(!response.ok){
-        throw new Error("Failed to fetch appointments for the user")
-    }
-    const appointments = await response.json();
-
-    console.log(appointments)
-    if(appointments.length === 0 ) return;
-
+async function loadAppointments() {
     const appointmentsBox = document.getElementById("appointments");
-    const header = document.createElement("h2");
-    header.textContent = "Aftaler: "
-    appointmentsBox.appendChild(header);
 
-    appointments.forEach(appointment =>{
-        const card = document.createElement("div")
-        card.classList.add("appointment")
+    try {
+        const response = await fetch("/api/getAppointmentsById");
 
-        const catName = document.createElement("h3")
-        catName.textContent = "Katten du skal møde er " + appointment.catName;
+        if (!response.ok) {
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente aftaler.");
+        }
 
-        const location = document.createElement("p")
-        location.textContent = "Mødet er ved vores afdeling i " + appointment.Location;
+        const appointments = await response.json();
 
-        const appointmentTime = document.createElement("p")
-        appointmentTime.textContent ="Mødetidspuntket er " + new Date(appointment.appointmentTime).toLocaleString("da-DK",{
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            hour: "2-digit",
-            minute: "2-digit"
+        appointmentsBox.innerHTML = "";
+
+        if (appointments.length === 0) return;
+
+        const header = document.createElement("h2");
+        header.textContent = "Aftaler: ";
+        appointmentsBox.appendChild(header);
+
+        appointments.forEach(appointment => {
+            const card = document.createElement("div");
+            card.classList.add("appointment");
+
+            const catName = document.createElement("h3");
+            catName.textContent = "Katten du skal møde er " + appointment.catName;
+
+            const location = document.createElement("p");
+            location.textContent = "Mødet er ved vores afdeling i " + appointment.Location;
+
+            const appointmentTime = document.createElement("p");
+            appointmentTime.textContent = "Mødetidspunktet er " +
+                new Date(appointment.appointmentTime).toLocaleString("da-DK", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            card.appendChild(catName);
+            card.appendChild(location);
+            card.appendChild(appointmentTime);
+
+            appointmentsBox.appendChild(card);
         });
 
-        card.appendChild(catName)
-        card.appendChild(location)
-        card.appendChild(appointmentTime)
-        appointmentsBox.appendChild(card)
-    })
-
-
-
+    } catch (error) {
+        console.error("Appointments error:", error);
+        appointmentsBox.textContent = error.message;
+    }
 }
 
 document.addEventListener("DOMContentLoaded", loadProfile);
