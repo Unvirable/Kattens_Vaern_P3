@@ -1,5 +1,5 @@
 package com.kattensvaern.database.DAO;
-
+import com.kattensvaern.customExceptions.UserException;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -46,7 +46,7 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException("Failed to load user", e);
+            throw new UserException("Failed to load user.", e);
         }
 
         return null;
@@ -92,7 +92,7 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException("Failed to load user profile", e);
+            throw new UserException("Failed to load user profile.", e);
         }
 
         return null;

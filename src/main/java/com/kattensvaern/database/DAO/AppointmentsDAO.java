@@ -1,5 +1,5 @@
 package com.kattensvaern.database.DAO;
-
+import com.kattensvaern.customExceptions.AppointmentException;
 import com.kattensvaern.controller.AppointmentsController;
 import com.kattensvaern.database.models.Appointment;
 import com.kattensvaern.database.models.UsersAppointments;
@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+
 
 @Repository
 public class AppointmentsDAO {
@@ -32,11 +34,11 @@ public class AppointmentsDAO {
 
             statement.executeUpdate();
 
-        }catch (SQLException e){
+        } catch (SQLException e){
             if("23505".equals(e.getSQLState())){
-                throw new IllegalStateException("Katten er allerede Booket idag");
+                throw new AppointmentException("Katten er allerede booket i dag", e);
             }
-            throw new RuntimeException("Failed to create appointment",e);
+            throw new AppointmentException("Failed to create appointment.", e);
         }
     }
 
@@ -55,8 +57,8 @@ public class AppointmentsDAO {
                 return rs.getBoolean(1);
             }
 
-        }catch (SQLException e){
-            throw new RuntimeException("Failed to check if cat is booked",e);
+        } catch (SQLException e) {
+            throw new AppointmentException("Failed to check if cat is booked.", e);
         }
     }
 
@@ -76,9 +78,8 @@ public class AppointmentsDAO {
                 ));
 
             }
-        }catch (SQLException e){
-            throw new RuntimeException("Failed to fetch all appointments");
-
+        } catch (SQLException e) {
+            throw new AppointmentException("Failed to fetch all appointments.", e);
         }
         return appointments;
     }
@@ -107,7 +108,7 @@ public class AppointmentsDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Failed to fetch users appointments",e);
+            throw new AppointmentException("Failed to fetch user appointments.", e);
         }
         return appointments;
 
