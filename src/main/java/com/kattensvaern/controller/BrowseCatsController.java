@@ -62,4 +62,13 @@ public class BrowseCatsController {
 
         return ResponseEntity.ok("Cat deleted");
     }
+
+    @GetMapping("/api/getCatImage")
+    public ResponseEntity<byte[]> getCatImage(@RequestParam int id){
+        CatImage img = browseCatsService.getCatImage(id);
+
+        if(img == null){return ResponseEntity.notFound().build();}
+
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(img.contentType())).body((img.data()));
+    }
 }
