@@ -1,0 +1,360 @@
+
+/* ==========================================================
+   donation.css
+   Styling for the Kattens Værn donation page
+   Uses shared variables and layout from base.css
+   ========================================================== */
+
+
+/* ---------- HEADER ---------- */
+
+.site-header {
+    background: var(--white);
+    padding: 12px 0;
+    margin-bottom: 20px;
+}
+
+.brand {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.brand a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+
+/* ---------- INTRODUCTION ---------- */
+
+.donation-intro {
+    margin-bottom: 24px;
+}
+
+.green-text {
+    color: var(--green-2);
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+}
+
+.donation-intro h1 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin: 16px 0;
+    text-align: center;
+}
+
+.donation-intro > p:not(.green-text) {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* ---------- GREEN INTRO CARD ---------- */
+
+.intro-note {
+    background: var(--green);
+    color: var(--white);
+    padding: 18px;
+    margin: 22px 0;
+    border-radius: 14px;
+}
+
+.intro-note p {
+    margin-bottom: 12px;
+}
+
+.intro-note h2 {
+    color: var(--white);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* ---------- MAIN DONATION CARD ---------- */
+
+.donation-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    margin-bottom: 24px;
+}
+
+.donation-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.donation-card > .muted {
+    line-height: 1.5;
+}
+
+.secure-note {
+    color: var(--green-2);
+    margin: 20px 0;
+}
+
+
+/* ---------- FIELDSETS ---------- */
+
+.donation-card fieldset {
+    border: 1px solid #d8ded7;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+.donation-card legend {
+    color: var(--green);
+    font-size: 1.05rem;
+    padding: 0 6px;
+}
+
+.radio-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.radio-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.radio-options input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.field-description {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 20px 0 0;
+    line-height: 1.5;
+}
+
+
+/* ---------- PERSONAL INFORMATION ---------- */
+
+.form-heading {
+    font-size: 1.2rem;
+    margin: 28px 0 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8ded7;
+    border-radius: 9px;
+    background: #fafbf9;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--green-2);
+    box-shadow: 0 0 0 3px rgba(59, 95, 78, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #a0a79f;
+}
+
+
+/* ---------- DONATION BUTTON ---------- */
+
+.donate-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.donate-button:hover {
+    background: var(--green-2);
+}
+
+.donate-button:active {
+    transform: scale(0.98);
+}
+
+.prototype-note {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 14px 0 0;
+}
+
+
+/* ---------- IMPACT SECTION ---------- */
+
+.impact-card {
+    background: var(--green-pale);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+
+.impact-card h2 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.impact-card > p {
+    line-height: 1.5;
+}
+
+.impact-item {
+    background: var(--white);
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.impact-item h3 {
+    color: var(--green);
+    margin-bottom: 6px;
+}
+
+.impact-item p {
+    margin-bottom: 0;
+}
+
+
+/* ---------- DONATION HISTORY ---------- */
+
+.member-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.member-card h2 {
+    margin-bottom: 10px;
+}
+
+.donation-status {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--green-pale);
+    color: var(--green);
+    padding: 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.member-card > p:last-child {
+    margin-top: 18px;
+}
+
+
+/* ---------- MEMBERSHIP STRIP ---------- */
+
+.membership-strip {
+    background: var(--green);
+    color: var(--white);
+    padding: 22px 18px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.membership-strip h2 {
+    color: var(--white);
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.membership-strip p {
+    line-height: 1.5;
+}
+
+.membership-link {
+    display: inline-block;
+    color: var(--white);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+}
+
+.membership-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.page-footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 12px 0 20px;
+    font-size: 0.8rem;
+}
+
+.page-footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+
+/* ---------- SMALL SCREENS ---------- */
+
+@media (max-width: 350px) {
+
+    .donation-card {
+        padding: 14px;
+    }
+
+    .donation-intro h1 {
+        font-size: 1.5rem;
+    }
+
+    .intro-note h2 {
+        font-size: 1.15rem;
+    }
+
+}
+
+.site-header {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    height: 0;
+}

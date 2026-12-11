@@ -1,6 +1,5 @@
 package com.kattensvaern.controller;
 
-import com.kattensvaern.customExceptions.CatCrudException;
 import com.kattensvaern.database.models.Cat;
 import com.kattensvaern.database.models.CatImage;
 import com.kattensvaern.service.BrowseCatsService;
@@ -46,52 +45,31 @@ public class BrowseCatsController {
 
 
    // we are returning a ResponseEntity back as HTTP
-    @PostMapping("/api/cats")
-    public ResponseEntity<?> createCat(@RequestBody Cat cat) {
+   @PostMapping("/api/cats")
+   public ResponseEntity<String> createCat(@RequestBody Cat cat) {
 
-        try {
-            return browseCatsService.createCat(cat);
+       browseCatsService.createCat(cat);
 
-        } catch(CatCrudException e) {
-            return ResponseEntity.internalServerError().body(e.getMessage());
-        }
-
-    }
+       return ResponseEntity
+               .status(HttpStatus.CREATED)
+               .body("Cat created");
+   }
 
     @PutMapping("/api/cats/{id}")
-    public ResponseEntity<?> updateCat(@PathVariable int id, @RequestBody Cat cat) {
+    public ResponseEntity<String> updateCat(
+            @PathVariable int id,
+            @RequestBody Cat cat) {
 
+        browseCatsService.updateCat(id, cat);
 
-        try {
-
-            cat.setId(id);
-            return browseCatsService.updateCat(id, cat);
-            // No fancy updated so just return 200 ok
-
-        } catch (CatCrudException e) {
-            return ResponseEntity.internalServerError().body(e.getMessage());
-        }
+        return ResponseEntity.ok("Cat updated");
     }
 
     @DeleteMapping("/api/cats/{id}")
-    public ResponseEntity<?> deleteCat(@PathVariable int id) {
+    public ResponseEntity<String> deleteCat(@PathVariable int id) {
 
+        browseCatsService.deleteCat(id);
 
-        try {
-
-            return browseCatsService.deleteCat(id);
-
-        } catch (CatCrudException e) {
-            return ResponseEntity.internalServerError().body(e.getMessage());
-        }
+        return ResponseEntity.ok("Cat deleted");
     }
-
-    @GetMapping("/api/getCatImage")
-    public ResponseEntity<byte[]> getCatImage(@RequestParam int id){
-        CatImage img = browseCatsService.getCatImage(id);
-
-        if(img == null){return ResponseEntity.notFound().build();}
-
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType(img.contentType())).body((img.data()));
-        }
 }

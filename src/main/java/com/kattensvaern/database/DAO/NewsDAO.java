@@ -39,7 +39,7 @@ public class NewsDAO {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new NewsCrudException("Failed to retrieve news.", e);
         }
 
         return news;
@@ -67,8 +67,7 @@ public class NewsDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
-            throw new NewsCrudException("Failed to find news by ID");
+            throw new NewsCrudException("Failed to find news by ID.", e);
         }
 
         return null;
@@ -100,13 +99,12 @@ public class NewsDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
-            throw new NewsCrudException("Failed to create News");
+            throw new NewsCrudException("Failed to create news.", e);
         }
     }
 
     // DELETE NEWS
-    public void DeleteNews(int id) {
+    public boolean DeleteNews(int id) {
         String sql = "DELETE FROM newsarticles WHERE news_article_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -116,18 +114,15 @@ public class NewsDAO {
 
             int rowsAffected = stmt.executeUpdate();
 
-            if (rowsAffected == 0) {
-                throw new NewsCrudException("Failed to delete news");
-            }
+            return rowsAffected > 0;
 
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
-            throw new NewsCrudException("Failed to delete news");
+            throw new NewsCrudException("Failed to delete news.", e);
         }
     }
 
     // UPDATE NEWS
-    public void UpdateNews(NewsArticle article) {
+    public boolean UpdateNews(NewsArticle article) {
         String sql = "UPDATE newsarticles SET title = ?, content = ?, published_by = ? WHERE news_article_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -140,14 +135,14 @@ public class NewsDAO {
 
             int rowsAffected = stmt.executeUpdate();
 
-            if (rowsAffected == 0) {
-                throw new NewsCrudException("Failed to update news");
-            }
+            return rowsAffected > 0;
 
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
-            throw new NewsCrudException("Failed to update news");
+            throw new NewsCrudException("Failed to update news.", e);
         }
     }
 } 
+
+
+
 

@@ -6,4 +6,8 @@ public class NewsCrudException extends RuntimeException {
         super(message);
     }
 
+    public NewsCrudException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
 }

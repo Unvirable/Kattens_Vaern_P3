@@ -1,15 +1,15 @@
-
 -- =============================================
 -- USERS
 -- =============================================
 
-INSERT INTO users (user_type, password_hash) VALUES
-                                  ('admin', '$2a$10$Ws9vpJXcqkBxgZnoCAApAuqIvknUVjZtRCF7Ls29DhP/9b21H3/ky'),
-                                  ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-                                  ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-                                  ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-                                  ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
-                                  ('user', '$2a$12$b4nE4W/t/Ggqf9Aqj3MbtumFvAm0lnckXXNvh5Z1QAaF5AqHBkI8O');
+INSERT INTO users (user_type, password_hash) 
+VALUES
+     ('admin', '$2a$10$Ws9vpJXcqkBxgZnoCAApAuqIvknUVjZtRCF7Ls29DhP/9b21H3/ky'),
+     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
+     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
+     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
+     ('user', '$2a$10$trk0GFGnPwIyz4EI2TiMKeuc2Jox4iKGndSzVrPLqlRgjwncRyXhu'),
+     ('user', '$2a$12$b4nE4W/t/Ggqf9Aqj3MbtumFvAm0lnckXXNvh5Z1QAaF5AqHBkI8O');
 
 
 -- =============================================
@@ -17,14 +17,14 @@ INSERT INTO users (user_type, password_hash) VALUES
 -- =============================================
 
 INSERT INTO userInfo
-(user_id, name, email, phonenumber, age, address)
+(user_id, name, email, phonenumber, birthday, address)
 VALUES
-    (1, 'Emma Nielsen', 'emma.nielsen@example.com', '+4512345678', 32, 'Nørregade 12, 9000 Aalborg'),
-    (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', 27, 'Vesterbro 45, 9000 Aalborg'),
-    (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', 24, 'Algade 18, 9000 Aalborg'),
-    (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', 41, 'Boulevarden 22, 9000 Aalborg'),
-    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', 29, 'Kastetvej 31, 9000 Aalborg'),
-    (6, 'API Test User', 'api.test@example.com', '+4599999999', 25, 'Testvej 1, 9000 Aalborg');
+    (1, 'Emma Nielsen', 'emma.nielsen@example.com', '+4512345678', '1994-03-14', 'Nørregade 12, 9000 Aalborg'),
+    (2, 'Oliver Hansen', 'oliver.hansen@example.com', '+4523456789', '1999-07-22', 'Vesterbro 45, 9000 Aalborg'),
+    (3, 'Sofie Larsen', 'sofie.larsen@example.com', '+4534567890', '2002-11-05', 'Algade 18, 9000 Aalborg'),
+    (4, 'William Jensen', 'william.jensen@example.com', '+4545678901', '1985-05-30', 'Boulevarden 22, 9000 Aalborg'),
+    (5, 'Freja Andersen', 'freja.andersen@example.com', '+4556789012', '1997-09-18', 'Kastetvej 31, 9000 Aalborg');
+    (6, 'API Test User', 'api.test@example.com', '+4599999999', 1997-09-18, 'Testvej 1, 9000 Aalborg');
 
 
 -- =============================================
@@ -48,10 +48,10 @@ VALUES
 INSERT INTO cats
 (name, birthday, gender, cat_type, description, located_in, availability)
 VALUES
-    ('Polly', '2022-01-01', 'HUN', 'INDE_UDE', 'Rolig og kærlig hunkat, som sætter pris på nus og søger et hjem, hvor hun kan blive forkælet og få ro.', 'BROENDBY', 'LEDIG'),
-    ('Margit', '2026-06-22', 'HUN', 'INDE_UDE', 'Lidt forsigtig killing, der gerne vil nusses, når hun har lært mennesker at kende. Hun holder også af leg og lange lure.', 'BROENDBY', 'LEDIG'),
+    ('Polly', '2022-01-01', 'HUN', 'INDE_UDE', 'Rolig og kærlig hunkat, som sætter pris på nus og søger et hjem, hvor hun kan blive forkælet og få ro.', 'BROENDBY', 'ADOPTERET'),
+    ('Margit', '2026-06-22', 'HUN', 'INDE_UDE', 'Lidt forsigtig killing, der gerne vil nusses, når hun har lært mennesker at kende. Hun holder også af leg og lange lure.', 'BROENDBY', 'ADOPTERET'),
     ('Polle', '2026-06-22', 'HAN', 'INDE_UDE', 'Opsøgende og kælen killing med masser af personlighed. Han trives bedst som eneste kat i hjemmet.', 'BROENDBY', 'LEDIG'),
-    ('Fiki', '2026-08-11', 'HAN', 'INDE_UDE', 'Nysgerrig killing, der først ser nye mennesker an og derefter gerne søger kontakt, nus og leg.', 'BROENDBY', 'LEDIG'),
+    ('Fiki', '2026-08-11', 'HAN', 'INDE_UDE', 'Nysgerrig killing, der først ser nye mennesker an og derefter gerne søger kontakt, nus og leg.', 'BROENDBY', 'ADOPTERET'),
     ('Fregne', '2024-06-01', 'HAN', 'INDE_UDE', 'Stor og lidt forsigtig hankat, som stadig vænner sig til internatet. Han viser mere af sin kærlige personlighed dag for dag.', 'BROENDBY', 'LEDIG'),
     ('DJ', '2022-04-20', 'HAN', 'INDE_UDE', 'Hankat, der ankom afkræftet og stadig er ved at falde til. Han spiser godt og nyder en god omgang nus.', 'BROENDBY', 'LEDIG'),
     ('Autumn', '2026-02-01', 'HUN', 'INDE_UDE', 'Nysgerrig og kontaktsøgende ungkat, der hurtigt begynder at spinde ved nus og har vist sig glad for andre katte.', 'BROENDBY', 'ADOPTERET'),
@@ -164,6 +164,11 @@ VALUES
         'Our volunteers play an essential role in caring for the cats at our shelters. From feeding and cleaning to socialising cats and helping with adoptions, every contribution makes a difference. Thank you for your continued support!',
         'Kattens Værn'
     );
+
+
+-- =============================================
+-- ADOPTION APPOINTMENTS
+-- =============================================
 
 INSERT INTO adoptionAppointments (user_id, cat_id, appointment_time)
 VALUES

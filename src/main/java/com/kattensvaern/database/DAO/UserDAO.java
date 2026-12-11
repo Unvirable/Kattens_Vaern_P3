@@ -1,9 +1,11 @@
 package com.kattensvaern.database.DAO;
-
+import com.kattensvaern.customExceptions.UserException;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
 import java.sql.*;
+import java.time.LocalDate;
+
 import com.kattensvaern.database.models.UserProfile;
 
 @Repository
@@ -44,7 +46,7 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException("Failed to load user", e);
+            throw new UserException("Failed to load user.", e);
         }
 
         return null;
@@ -58,7 +60,7 @@ public class UserDAO {
                 ui.name,
                 ui.email,
                 ui.phonenumber,
-                ui.age,
+                ui.birthday,
                 ui.address,
                 COALESCE(m.is_member, FALSE) AS is_member,
                 m.membership_number
@@ -81,7 +83,7 @@ public class UserDAO {
                         rs.getString("name"),
                         rs.getString("email"),
                         rs.getString("phonenumber"),
-                        rs.getInt("age"),
+                        rs.getObject("birthday", LocalDate.class),
                         rs.getString("address"),
                         rs.getBoolean("is_member"),
                         rs.getString("membership_number")
@@ -90,7 +92,7 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException("Failed to load user profile", e);
+            throw new UserException("Failed to load user profile.", e);
         }
 
         return null;
