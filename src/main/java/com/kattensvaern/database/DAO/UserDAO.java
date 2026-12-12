@@ -98,6 +98,78 @@ public class UserDAO {
         return null;
     }
 
+
+    public void createUser(
+            String name,
+            String email,
+            String phoneNumber,
+            LocalDate birthday,
+            String address,
+            String passwordHash
+    ) {
+
+        String userSql = """
+        INSERT INTO users (password_hash)
+        VALUES (?)
+        """;
+
+        String userInfoSql = """
+        INSERT INTO userInfo
+        (user_id, name, email, phonenumber, birthday, address)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """;
+
+        try (Connection conn = dataSource.getConnection()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                int userId;
+
+                // Create user account
+                try (PreparedStatement stmt = conn.prepareStatement(
+                        userSql, Statement.RETURN_GENERATED_KEYS)) {
+
+                    stmt.setString(1, passwordHash);
+                    stmt.executeUpdate();
+
+                    try (ResultSet keys = stmt.getGeneratedKeys()) {
+                        if (keys.next()) {
+                            userId = keys.getInt(1);
+                        } else {
+                            throw new SQLException("Could not retrieve user ID");
+                        }
+                    }
+                }
+
+                // Create user profile
+                try (PreparedStatement stmt = conn.prepareStatement(userInfoSql)) {
+
+                    stmt.setInt(1, userId);
+                    stmt.setString(2, name);
+                    stmt.setString(3, email);
+                    stmt.setString(4, phoneNumber);
+                    stmt.setDate(5, Date.valueOf(birthday));
+                    stmt.setString(6, address);
+
+                    stmt.executeUpdate();
+                }
+
+                conn.commit();
+
+                System.out.println("USER CREATED SUCCESSFULLY!");
+                System.out.println("New user ID: " + userId);
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to create user.", e);
+        }
+    }
+
     public record UserCredentials(
         int id,
         String email,
