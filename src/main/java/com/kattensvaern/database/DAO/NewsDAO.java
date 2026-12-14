@@ -83,12 +83,8 @@ public class NewsDAO {
             stmt.setString(2, article.getContent());
             stmt.setString(3, article.getPublishedBy());
 
+            stmt.executeUpdate();
 
-            int rowsAffected = stmt.executeUpdate();
-
-            if (rowsAffected == 0) {
-                throw new NewsCrudException("Failed to create news");
-            }
 
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
@@ -104,7 +100,7 @@ public class NewsDAO {
     }
 
     // DELETE NEWS
-    public boolean DeleteNews(int id) {
+    public void DeleteNews(int id) {
         String sql = "DELETE FROM newsarticles WHERE news_article_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -112,9 +108,8 @@ public class NewsDAO {
 
             stmt.setInt(1, id);
 
-            int rowsAffected = stmt.executeUpdate();
+            stmt.executeUpdate();
 
-            return rowsAffected > 0;
 
         } catch (SQLException e) {
             throw new NewsCrudException("Failed to delete news.", e);
@@ -122,7 +117,7 @@ public class NewsDAO {
     }
 
     // UPDATE NEWS
-    public boolean UpdateNews(NewsArticle article) {
+    public void UpdateNews(NewsArticle article) {
         String sql = "UPDATE newsarticles SET title = ?, content = ?, published_by = ? WHERE news_article_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -133,9 +128,10 @@ public class NewsDAO {
             stmt.setString(3, article.getPublishedBy());
             stmt.setInt(4, article.getId());
 
-            int rowsAffected = stmt.executeUpdate();
 
-            return rowsAffected > 0;
+            stmt.executeUpdate();
+
+
 
         } catch (SQLException e) {
             throw new NewsCrudException("Failed to update news.", e);

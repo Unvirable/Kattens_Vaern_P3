@@ -5,13 +5,15 @@ async function getCats() {
         const response = await fetch('/api/getCats')
 
         if (!response.ok) {
-            throw new Error("Failed to fetch cats")
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente katte.");
         }
 
         cats = await response.json()
         renderCats(cats);
     } catch (error) {
-        console.error("error", error)
+        console.error("error", error);
+        document.getElementById("catContainer").textContent = error.message;
     }
 }
 
@@ -79,8 +81,9 @@ async function getCatDetails(){
 
     try{
         const response = await fetch(`/api/findCatById?id=${encodeURIComponent(id)}`)
-        if (!response.ok){
-            throw new Error("Cat doesnt exist in database")
+        if (!response.ok) {
+            const errorMessage = await response.text();
+            throw new Error(errorMessage || "Kunne ikke hente katten.");
         }
         const cat = await response.json()
         const catBox = document.getElementById("catDetails");
@@ -123,8 +126,9 @@ async function getCatDetails(){
         catBox.appendChild(city)
         catBox.appendChild(description)
         catBox.appendChild(button)
-    } catch(error){
-        console.error("Error", error)
+    } catch(error) {
+        console.error("Error", error);
+        document.getElementById("catDetails").textContent = error.message;
     }
 }
 

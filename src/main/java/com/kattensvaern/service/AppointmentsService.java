@@ -55,6 +55,13 @@ public class AppointmentsService {
 
         validateCatExists(catId);
 
+        if (date == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Ugyldig dato"
+            );
+        }
+
         if(!isDateBookable(date) || appointmentsDAO.isCatBooked(catId, date)){
             return List.of();
         }
@@ -62,6 +69,13 @@ public class AppointmentsService {
     }
 
     public void bookAppointments(int userId, int catId, LocalDate date, Timeslots timeslot){
+
+        if (date == null || timeslot == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Ugyldig dato eller tidspunkt"
+            );
+        }
 
         validateCatExists(catId);
 
