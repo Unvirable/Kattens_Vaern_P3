@@ -55,7 +55,7 @@ async function loadAppointments() {
         if (appointments.length === 0) return;
 
         const header = document.createElement("h2");
-        header.textContent = "Aftaler: ";
+        header.textContent = "Dine aftaler";
         appointmentsBox.appendChild(header);
 
         appointments.forEach(appointment => {

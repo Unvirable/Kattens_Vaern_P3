@@ -89,7 +89,10 @@ a { color: var(--green); }
 
 @media (min-width: 431px) {
     #navBar {
-        bottom: 28px;
+        /* Stick to the bottom of the phone frame, not the screen.
+           Frame bottom = 20px top margin + frame height (capped at 860px);
+           +8px keeps it inside the frame border. */
+        bottom: calc(100dvh - 20px - min(100dvh - 40px, 860px) + 8px);
     }
 }
 

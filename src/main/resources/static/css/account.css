@@ -1,0 +1,242 @@
+/* ==========================================================
+   account.css: "Min profil" and "Min kat" pages
+   Uses the same card look as browseCats / individualCat
+   ========================================================== */
+
+.accountPage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 4px 32px;
+}
+
+.accountPage h1 {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.accountPage .intro {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- White cards ---------- */
+.card {
+    padding: 20px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 4px 14px rgba(50, 75, 63, 0.15);
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+/* ---------- Label / value rows (profile) ---------- */
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--green-soft);
+}
+
+.infoRow:last-child { border-bottom: none; }
+
+.infoRow strong {
+    flex-shrink: 0;
+    color: var(--green);
+}
+
+.infoRow span {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.infoRow[hidden] { display: none; }
+
+/* ---------- Appointments ---------- */
+#appointments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#appointments h2 { margin: 8px 0 0; }
+
+.appointment {
+    padding: 16px 18px;
+    background: var(--white);
+    border-left: 6px solid var(--green);
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(50, 75, 63, 0.12);
+}
+
+.appointment h3 { margin: 0 0 6px; }
+
+.appointment p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Buttons ---------- */
+.accountButton {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 20px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.accountButton:hover { background: var(--green-2); }
+.accountButton:active { transform: scale(0.98); }
+.accountButton:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- My cats ---------- */
+#myCatsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.myCat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.myCat h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.6rem;
+}
+
+.myCat .catFact {
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--green-pale);
+    border-radius: 14px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.myCat .catDescription {
+    margin: 0;
+    padding: 16px;
+    background: var(--green);
+    border-radius: 16px;
+    color: var(--cream);
+    line-height: 1.6;
+}
+
+.myCat h3 {
+    margin: 8px 0 0;
+    font-size: 1.1rem;
+}
+
+.medicalRecords {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--muted);
+}
+
+.medicalRecord {
+    padding: 14px 16px;
+    border-left: 6px solid var(--green);
+    border-radius: 14px;
+    background: var(--green-pale);
+}
+
+.medicalRecord p { margin: 0 0 4px; color: var(--ink); }
+.medicalRecord p:last-child { margin: 0; }
+.medicalRecord .recordType { color: var(--green); font-weight: 700; }
+.medicalRecord .recordDate { color: var(--muted); font-size: 0.9rem; }
+
+#noCatsMessage { text-align: center; }
+#noCatsMessage[hidden] { display: none; }
+
+/* ---------- Forms (login / sign up) ---------- */
+.formCard form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.formField {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.formField label {
+    color: var(--green);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.formField input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--green-pale);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.formField input:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--green);
+}
+
+.formError {
+    margin: 0;
+    padding: 12px 16px;
+    background: #fdecee;
+    border-radius: 12px;
+    color: #b00020;
+    font-weight: 600;
+}
+
+.formError[hidden] { display: none; }
+
+/* Secondary (outlined) button */
+.accountButton.secondary {
+    background: var(--white);
+    color: var(--green);
+    border: 2px solid var(--green);
+}
+
+.accountButton.secondary:hover {
+    background: var(--green-soft);
+}
+
+.formFooter {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+.formFooter a {
+    color: var(--green);
+    font-weight: 700;
+}

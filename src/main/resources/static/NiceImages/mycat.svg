@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Min kat">
+  <!-- House outline -->
+  <path d="M14 46 L50 15 L86 46 M24 38 V86 H76 V38"
+        fill="none" stroke="#a8cfa0" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paw print -->
+  <g fill="#a8cfa0">
+    <ellipse cx="50" cy="66" rx="11" ry="9"/>
+    <ellipse cx="36" cy="54" rx="4.5" ry="5.5" transform="rotate(-20 36 54)"/>
+    <ellipse cx="45" cy="47" rx="4.5" ry="5.5" transform="rotate(-6 45 47)"/>
+    <ellipse cx="55" cy="47" rx="4.5" ry="5.5" transform="rotate(6 55 47)"/>
+    <ellipse cx="64" cy="54" rx="4.5" ry="5.5" transform="rotate(20 64 54)"/>
+  </g>
+</svg>

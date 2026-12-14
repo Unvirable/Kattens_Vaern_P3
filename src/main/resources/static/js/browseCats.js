@@ -113,7 +113,7 @@ async function getCatDetails(){
         description.textContent = cat.description;
 
         const button = document.createElement("button")
-        button.textContent = "Book tid til at møde Katten ";
+        button.textContent = "Book tid til at møde katten";
         button.classList.add("mødKatten");
         button.addEventListener("click", () => {
             window.location.href = `appointmentBooking.html?id=${cat.id}`;
