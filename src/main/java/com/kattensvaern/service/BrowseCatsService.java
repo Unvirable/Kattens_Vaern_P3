@@ -103,14 +103,11 @@ public class BrowseCatsService {
 
         cat.setId(catid);
 
-        boolean updated = catDAO.UpdateCat(cat);
+        findCatById(catid);
 
-        if (!updated) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Katten blev ikke fundet"
-            );
-        }
+        catDAO.UpdateCat(cat);
+
+
     }
 
     public void deleteCat(int id) {
@@ -123,14 +120,10 @@ public class BrowseCatsService {
         }
 
 
-        boolean deleted = catDAO.DeleteCat(id);
+        findCatById(id);
 
-        if (!deleted) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Katten blev ikke fundet"
-            );
-        }
+        catDAO.DeleteCat(id);
+
     }
 
     public CatImage getCatImage(int id){
