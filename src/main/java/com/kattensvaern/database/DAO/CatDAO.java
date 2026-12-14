@@ -131,12 +131,6 @@ public class CatDAO {
                stmt.setString(6, cat.getDescription());
                stmt.setObject(7, cat.getAvailability().name());
 
-           int rowsAffected = stmt.executeUpdate();
-
-           if (rowsAffected == 0) {
-               throw new CatCrudException("failed to create cat");
-           }
-
            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                if (generatedKeys.next()) {
                    cat.setId(generatedKeys.getInt(1));
@@ -150,7 +144,7 @@ public class CatDAO {
        }
    }
 
-    public boolean DeleteCat(int id) {
+    public void DeleteCat(int id) {
         String sql = "DELETE FROM cats WHERE cat_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -158,9 +152,7 @@ public class CatDAO {
 
             stmt.setInt(1, id);
 
-            int rowsAffected = stmt.executeUpdate();
-
-            return rowsAffected > 0;
+                stmt.executeUpdate();
 
         } catch (SQLException e) {
             throw new CatCrudException("Failed to delete cat.", e);
@@ -169,7 +161,7 @@ public class CatDAO {
 
     //its boolean cuz we are checking fx id, in service we only check if id is null or not,
     // not if the id actually belongs to a specific cat
-    public boolean UpdateCat(Cat cat) {
+    public void UpdateCat(Cat cat) {
         String sql = "UPDATE cats SET name = ?, birthday = ?, gender = ?, cat_type = ?, located_in = ?, description = ?, availability = ? WHERE cat_id = ?";
 
         try (Connection conn = dataSource.getConnection();
@@ -184,9 +176,9 @@ public class CatDAO {
             stmt.setObject(7, cat.getAvailability().name());
             stmt.setInt(8, cat.getId());
 
-            int rowsAffected = stmt.executeUpdate();
 
-            return rowsAffected > 0;
+                stmt.executeUpdate();
+
 
         } catch (SQLException e) {
             throw new CatCrudException("Failed to update cat.", e);

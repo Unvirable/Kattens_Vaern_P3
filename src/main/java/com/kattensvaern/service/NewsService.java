@@ -87,14 +87,12 @@ public class NewsService {
 
         article.setId(id);
 
-        boolean updated = newsDAO.UpdateNews(article);
+        findNewsById(id);
 
-        if (!updated) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Nyheden blev ikke fundet"
-            );
-        }
+
+        newsDAO.UpdateNews(article);
+
+
     }
 
     public void deleteNews(int id) {
@@ -106,13 +104,12 @@ public class NewsService {
             );
         }
 
-        boolean deleted = newsDAO.DeleteNews(id);
 
-        if (!deleted) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Nyheden blev ikke fundet"
-            );
-        }
+        findNewsById(id);
+
+
+        newsDAO.DeleteNews(id);
+
+
     }
 }
