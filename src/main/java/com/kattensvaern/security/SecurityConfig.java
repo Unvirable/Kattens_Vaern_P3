@@ -3,6 +3,7 @@ package com.kattensvaern.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -22,6 +23,12 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
+                // Admin only: must come before the public rules below,
+                // otherwise "/html/**" and "/api/news" would let everyone in
+                .requestMatchers("/api/admin/**", "/html/adminPanel.html").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/cats", "/api/news").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/cats/**", "/api/news/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/cats/**", "/api/news/**").hasRole("ADMIN")
                 // Only logged-in users can access their profile, protected API
                 .requestMatchers("/api/profile").authenticated()
                 // require login for cats, protected API

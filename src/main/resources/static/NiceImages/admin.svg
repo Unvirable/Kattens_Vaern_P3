@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Admin panel">
+  <!-- Shield outline -->
+  <path d="M50 12 L82 24 V48 C82 68 68 82 50 90 C32 82 18 68 18 48 V24 Z"
+        fill="none" stroke="#a8cfa0" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Paw print -->
+  <g fill="#a8cfa0">
+    <ellipse cx="50" cy="60" rx="10" ry="8"/>
+    <ellipse cx="37" cy="49" rx="4" ry="5" transform="rotate(-20 37 49)"/>
+    <ellipse cx="45.5" cy="42" rx="4" ry="5" transform="rotate(-6 45.5 42)"/>
+    <ellipse cx="54.5" cy="42" rx="4" ry="5" transform="rotate(6 54.5 42)"/>
+    <ellipse cx="63" cy="49" rx="4" ry="5" transform="rotate(20 63 49)"/>
+  </g>
+</svg>

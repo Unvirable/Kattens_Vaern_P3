@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin panel | Kattens Værn</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/account.css">
+    <script src="../js/loadNavbar.js" defer></script>
+    <script src="../js/adminPanel.js" defer></script>
+</head>
+
+<body onload="loadNavbar()">
+
+<div id="navBar"></div>
+
+<main class="accountPage">
+    <h1 id="adminTitle">Admin panel</h1>
+    <p id="adminIntro" class="intro">Vælg hvad du vil oprette, redigere eller slette.</p>
+
+    <!-- Start: one box per object -->
+    <div id="adminHome" class="adminHome">
+
+        <section class="card adminBox">
+            <h2>Katte</h2>
+            <div class="adminActions">
+                <button type="button" class="accountButton" onclick="openCatForm('create')">Opret</button>
+                <button type="button" class="accountButton secondary" onclick="showCatList('edit')">Rediger</button>
+                <button type="button" class="accountButton danger" onclick="showCatList('delete')">Slet</button>
+            </div>
+        </section>
+
+        <section class="card adminBox">
+            <h2>Nyheder</h2>
+            <div class="adminActions">
+                <button type="button" class="accountButton" onclick="openNewsForm('create')">Opret</button>
+                <button type="button" class="accountButton secondary" onclick="showNewsList('edit')">Rediger</button>
+                <button type="button" class="accountButton danger" onclick="showNewsList('delete')">Slet</button>
+            </div>
+        </section>
+
+        <section class="card adminBox">
+            <h2>Aftaler</h2>
+            <div class="adminActions">
+                <button type="button" class="accountButton" onclick="openAppointmentForm('create')">Opret</button>
+                <button type="button" class="accountButton secondary" onclick="showAppointmentList('edit')">Rediger</button>
+                <button type="button" class="accountButton danger" onclick="showAppointmentList('delete')">Slet</button>
+            </div>
+        </section>
+
+        <section class="card adminBox">
+            <h2>Brugere</h2>
+            <div class="adminActions">
+                <button type="button" class="accountButton" onclick="openUserForm('create')">Opret</button>
+                <button type="button" class="accountButton secondary" onclick="showUserList('edit')">Rediger</button>
+                <button type="button" class="accountButton danger" onclick="showUserList('delete')">Slet</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- List: pick what to edit or delete -->
+    <section id="adminList" class="card" hidden>
+        <input type="search" id="adminSearch" class="adminSearch" placeholder="Søg...">
+        <div id="adminListItems" class="pickList"></div>
+    </section>
+
+    <!-- Cat form -->
+    <section id="catFormCard" class="card formCard" hidden>
+        <form id="catForm">
+            <fieldset id="catFields" class="adminFields">
+                <div class="formField">
+                    <label for="catName">Navn</label>
+                    <input type="text" id="catName" name="name" maxlength="50" required>
+                </div>
+
+                <div class="formField">
+                    <label for="catBirthday">Fødselsdag</label>
+                    <input type="date" id="catBirthday" name="birthday" required>
+                </div>
+
+                <div class="formField">
+                    <label for="catGender">Køn</label>
+                    <select id="catGender" name="gender" required>
+                        <option value="HAN">Han</option>
+                        <option value="HUN">Hun</option>
+                    </select>
+                </div>
+
+                <div class="formField">
+                    <label for="catType">Type</label>
+                    <select id="catType" name="catType" required>
+                        <option value="INDE_UDE">Inde og Ude kat</option>
+                        <option value="KUN_INDE">Kun inde kat</option>
+                        <option value="KUN_UDE">Kun ude kat</option>
+                    </select>
+                </div>
+
+                <div class="formField">
+                    <label for="catLocatedIn">By</label>
+                    <select id="catLocatedIn" name="locatedIn" required>
+                        <option value="BROENDBY">Brøndby</option>
+                        <option value="RINGSTED">Ringsted</option>
+                        <option value="BILLUND">Billund</option>
+                        <option value="AALBORG">Aalborg</option>
+                        <option value="RINGE">Ringe</option>
+                    </select>
+                </div>
+
+                <div class="formField">
+                    <label for="catAvailability">Status</label>
+                    <select id="catAvailability" name="availability" required>
+                        <option value="LEDIG">Ledig</option>
+                        <option value="RESERVERET">Reserveret</option>
+                        <option value="ADOPTERET">Adopteret</option>
+                    </select>
+                </div>
+
+                <div class="formField">
+                    <label for="catDescription">Beskrivelse</label>
+                    <textarea id="catDescription" name="description" rows="6" maxlength="500" required></textarea>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="catSubmit" class="accountButton">Gem</button>
+        </form>
+    </section>
+
+    <!-- News form -->
+    <section id="newsFormCard" class="card formCard" hidden>
+        <form id="newsForm">
+            <fieldset id="newsFields" class="adminFields">
+                <div class="formField">
+                    <label for="newsTitle">Titel</label>
+                    <input type="text" id="newsTitle" name="title" maxlength="200" required>
+                </div>
+
+                <div class="formField">
+                    <label for="newsPublishedBy">Udgivet af</label>
+                    <input type="text" id="newsPublishedBy" name="publishedBy" maxlength="200" required>
+                </div>
+
+                <div class="formField">
+                    <label for="newsContent">Indhold</label>
+                    <textarea id="newsContent" name="content" rows="8" required></textarea>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="newsSubmit" class="accountButton">Gem</button>
+        </form>
+    </section>
+
+    <!-- Appointment form -->
+    <section id="appointmentFormCard" class="card formCard" hidden>
+        <form id="appointmentForm">
+            <fieldset id="appointmentFields" class="adminFields">
+                <div class="formField">
+                    <label for="appointmentUser">Bruger</label>
+                    <!-- Options are added by adminPanel.js -->
+                    <select id="appointmentUser" name="userId" required></select>
+                </div>
+
+                <div class="formField">
+                    <label for="appointmentCat">Kat</label>
+                    <!-- Options are added by adminPanel.js -->
+                    <select id="appointmentCat" name="catId" required></select>
+                </div>
+
+                <div class="formField">
+                    <label for="appointmentDate">Dato</label>
+                    <input type="date" id="appointmentDate" name="date" required>
+                </div>
+
+                <div class="formField">
+                    <label for="appointmentSlot">Tidspunkt</label>
+                    <!-- data-start must match the start times in Timeslots.java -->
+                    <select id="appointmentSlot" name="slot" required>
+                        <option value="MORGEN" data-start="09:00">09.00-10.00</option>
+                        <option value="FORMIDDAG" data-start="11:00">11.00-12.00</option>
+                        <option value="MIDDAG" data-start="13:00">13.00-14.00</option>
+                        <option value="EFTERMIDDAG" data-start="15:00">15.00-16.00</option>
+                        <option value="AFTEN" data-start="16:00">16.00-17.00</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="appointmentSubmit" class="accountButton">Gem</button>
+        </form>
+    </section>
+
+    <!-- User form -->
+    <section id="userFormCard" class="card formCard" hidden>
+        <form id="userForm">
+            <fieldset id="userFields" class="adminFields">
+                <div class="formField">
+                    <label for="userName">Navn</label>
+                    <input type="text" id="userName" name="name" maxlength="80" required>
+                </div>
+
+                <div class="formField">
+                    <label for="userEmail">E-mail</label>
+                    <input type="email" id="userEmail" name="email" maxlength="200" required>
+                </div>
+
+                <div class="formField">
+                    <label for="userPhone">Telefonnummer</label>
+                    <input type="tel" id="userPhone" name="phoneNumber" maxlength="20" required>
+                </div>
+
+                <div class="formField">
+                    <label for="userBirthday">Fødselsdato</label>
+                    <input type="date" id="userBirthday" name="birthday" required>
+                </div>
+
+                <div class="formField">
+                    <label for="userAddress">Adresse</label>
+                    <input type="text" id="userAddress" name="address" maxlength="200" required>
+                </div>
+
+                <!-- Only shown when creating a user -->
+                <div class="formField" id="userPasswordField">
+                    <label for="userPassword">Adgangskode (mindst 8 tegn)</label>
+                    <input type="password" id="userPassword" name="password" minlength="8" autocomplete="new-password">
+                </div>
+            </fieldset>
+
+            <button type="submit" id="userSubmit" class="accountButton">Gem</button>
+        </form>
+    </section>
+
+    <button type="button" id="adminBack" class="accountButton secondary" hidden>Tilbage</button>
+</main>
+
+</body>
+</html>

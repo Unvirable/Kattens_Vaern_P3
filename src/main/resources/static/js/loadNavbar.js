@@ -25,14 +25,17 @@ async function loadNavbar() {
         const accountLink = document.getElementById("accountNavLink");
 
         if (authStatus.loggedIn) {
-            // Swap the login icon for the "Min kat" icon
+            // Admins get the admin panel, everyone else gets "Min kat"
+            const linkText = authStatus.admin ? "Admin panel" : "Min kat";
             const accountIcon = accountLink.querySelector("img");
             if (accountIcon) {
-                accountIcon.src = "/NiceImages/mycat.svg";
-                accountIcon.alt = "Min kat";
+                accountIcon.src = authStatus.admin
+                    ? "/NiceImages/admin.svg"
+                    : "/NiceImages/mycat.svg";
+                accountIcon.alt = linkText;
             }
-            accountLink.title = "Min kat";
-            accountLink.href = "myCatPage.html";
+            accountLink.title = linkText;
+            accountLink.href = authStatus.admin ? "adminPanel.html" : "myCatPage.html";
 
             // Show profile icon for logged-in users
             const profileIcon = document.getElementById("profileIcon");
