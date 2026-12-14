@@ -25,7 +25,13 @@ async function loadNavbar() {
         const accountLink = document.getElementById("accountNavLink");
 
         if (authStatus.loggedIn) {
-            accountLink.textContent = "Min kat";
+            // Swap the login icon for the "Min kat" icon
+            const accountIcon = accountLink.querySelector("img");
+            if (accountIcon) {
+                accountIcon.src = "/NiceImages/mycat.svg";
+                accountIcon.alt = "Min kat";
+            }
+            accountLink.title = "Min kat";
             accountLink.href = "myCatPage.html";
 
             // Show profile icon for logged-in users

@@ -31,18 +31,22 @@ async function loadMyCats() {
         // Create an HTML section for each adopted cat
         cats.forEach(async (cat) => {
             const catSection = document.createElement("section");
+            catSection.classList.add("card", "myCat");
 
             const heading = document.createElement("h2");
             heading.textContent = cat.name;
 
             const birthday = document.createElement("p");
             birthday.textContent = "Fødselsdato: " + cat.birthday;
+            birthday.classList.add("catFact");
 
             const location = document.createElement("p");
             location.textContent = "Internat: " + cat.locatedInLabel;
+            location.classList.add("catFact");
 
             const description = document.createElement("p");
             description.textContent = cat.description;
+            description.classList.add("catDescription");
 
             catSection.appendChild(heading);
             catSection.appendChild(birthday);
@@ -54,6 +58,7 @@ async function loadMyCats() {
             catSection.appendChild(medicalHeading);
 
             const medicalContainer = document.createElement("div");
+            medicalContainer.classList.add("medicalRecords");
             medicalContainer.textContent = "Indlæser sundhedsoplysninger...";
             catSection.appendChild(medicalContainer);
 
@@ -83,9 +88,11 @@ async function loadMyCats() {
                 } else {
                     records.forEach(record => {
                         const recordSection = document.createElement("div");
+                        recordSection.classList.add("medicalRecord");
 
                         const type = document.createElement("p");
-                        type.textContent = "Type: " + record.recordType;
+                        type.textContent = record.recordType;
+                        type.classList.add("recordType");
 
                         const description = document.createElement("p");
                         description.textContent = record.description;
@@ -93,6 +100,7 @@ async function loadMyCats() {
                         const nextDate = document.createElement("p");
                         nextDate.textContent =
                             "Næste dato: " + record.nextDueDate;
+                        nextDate.classList.add("recordDate");
 
                         recordSection.appendChild(type);
                         recordSection.appendChild(description);

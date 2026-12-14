@@ -7,6 +7,7 @@
     <title>Min profil | Kattens Værn</title>
 
     <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/account.css">
     <script src="../js/loadNavbar.js" defer></script>
     <script src="../js/profile.js" defer></script>
 
@@ -16,25 +17,25 @@
 
     <div id="navBar"></div>
 
-    <main>
+    <main class="accountPage">
         <h1>Min profil</h1>
 
-        <section>
+        <section class="card">
             <h2>Personlige oplysninger</h2>
 
-            <p><strong>Navn:</strong> <span id="profileName">Indlæser...</span></p>
-            <p><strong>E-mail:</strong> <span id="profileEmail"></span></p>
-            <p><strong>Telefon:</strong> <span id="profilePhone"></span></p>
-            <p><strong>Alder:</strong> <span id="profileAge"></span></p>
-            <p><strong>Adresse:</strong> <span id="profileAddress"></span></p>
+            <p class="infoRow"><strong>Navn:</strong> <span id="profileName">Indlæser...</span></p>
+            <p class="infoRow"><strong>E-mail:</strong> <span id="profileEmail"></span></p>
+            <p class="infoRow"><strong>Telefon:</strong> <span id="profilePhone"></span></p>
+            <p class="infoRow"><strong>Alder:</strong> <span id="profileAge"></span></p>
+            <p class="infoRow"><strong>Adresse:</strong> <span id="profileAddress"></span></p>
         </section>
 
-        <section>
+        <section class="card">
             <h2>Medlemskab</h2>
 
-            <p><strong>Status:</strong> <span id="membershipStatus"></span></p>
+            <p class="infoRow"><strong>Status:</strong> <span id="membershipStatus"></span></p>
 
-            <p id="membershipNumberContainer" hidden>
+            <p id="membershipNumberContainer" class="infoRow" hidden>
                 <strong>Medlemsnummer:</strong>
                 <span id="membershipNumber"></span>
             </p>
@@ -45,13 +46,13 @@
             </div>
         </section>
         
-        <section>
+        <section class="card">
             <h2>Indstillinger</h2>
 
             <p>Profilindstillinger kommer senere.</p>
 
             <form id="logoutForm" action="/logout" method="POST">
-                <button type="submit">Log ud</button>
+                <button type="submit" class="accountButton">Log ud</button>
             </form>
         </section>
     </main>

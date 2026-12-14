@@ -9,6 +9,7 @@
     <title>Min kat | Kattens Værn</title>
 
     <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/account.css">
     <script src="../js/loadNavbar.js" defer></script>
     <script src="../js/myCat.js" defer></script>
 
@@ -18,10 +19,10 @@
 
     <div id="navBar"></div>
 
-    <main>
+    <main class="accountPage">
         <h1>Min kat</h1>
 
-        <p>Her kan du se information om dine adopterede katte.</p>
+        <p class="intro">Her kan du se information om dine adopterede katte.</p>
 
         <!-- JavaScript will insert adopted cats here -->
         <div id="myCatsContainer">
@@ -29,11 +30,11 @@
         </div>
 
         <!-- Displayed when the user has no adopted cats -->
-        <div id="noCatsMessage" hidden>
+        <div id="noCatsMessage" class="card" hidden>
             <h2>Du har endnu ikke adopteret en kat</h2>
             <p>Se vores katte, der søger et nyt hjem.</p>
 
-            <a href="browseCats.html">Se katte til adoption</a>
+            <a href="browseCats.html" class="accountButton">Se katte til adoption</a>
         </div>
     </main>
 
