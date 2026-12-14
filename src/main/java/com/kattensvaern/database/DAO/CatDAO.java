@@ -131,6 +131,8 @@ public class CatDAO {
                stmt.setString(6, cat.getDescription());
                stmt.setObject(7, cat.getAvailability().name());
 
+               stmt.executeUpdate();
+
            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                if (generatedKeys.next()) {
                    cat.setId(generatedKeys.getInt(1));
