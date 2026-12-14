@@ -83,7 +83,6 @@ public class NewsDAO {
             stmt.setString(2, article.getContent());
             stmt.setString(3, article.getPublishedBy());
 
-
             stmt.executeUpdate();
 
 
@@ -130,8 +129,7 @@ public class NewsDAO {
             stmt.setInt(4, article.getId());
 
 
-
-                stmt.executeUpdate();
+            stmt.executeUpdate();
 
 
 

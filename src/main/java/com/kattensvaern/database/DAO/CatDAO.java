@@ -176,8 +176,7 @@ public class CatDAO {
             stmt.setObject(7, cat.getAvailability().name());
             stmt.setInt(8, cat.getId());
 
-
-                stmt.executeUpdate();
+            stmt.executeUpdate();
 
 
         } catch (SQLException e) {
