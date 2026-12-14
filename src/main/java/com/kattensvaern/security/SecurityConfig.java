@@ -37,6 +37,8 @@ public class SecurityConfig {
                 // Public pages and API endpoints
                 .requestMatchers(
                     "/error",
+                    "/signup",
+                    "/api/test-controller",
                     "/api/getCats",
                     "/api/getAvailableCats",
                     "/api/getUnavailableCats",
@@ -59,7 +61,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/html/loginPage.html")
                 .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/html/newsPage.html")
+                .defaultSuccessUrl("/html/newsPage.html", true)
                 .failureUrl("/html/loginPage.html?error")
                 .permitAll()
             )

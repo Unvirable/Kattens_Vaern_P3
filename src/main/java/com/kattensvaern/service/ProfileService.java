@@ -1,10 +1,13 @@
 
 package com.kattensvaern.service;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 import com.kattensvaern.database.DAO.UserDAO;
 import com.kattensvaern.database.models.UserProfile;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
 
 @Service
 public class ProfileService {
@@ -28,5 +31,32 @@ public class ProfileService {
             );
         }
         return user.id();
+    }
+
+    public boolean existsByEmail(String email){
+        UserDAO.UserCredentials user = userDAO.findByEmail(email);
+        return user != null;
+    }
+
+    public void registerUser(
+            String name,
+            String email,
+            String phoneNumber,
+            LocalDate birthday,
+            String address,
+            String password
+    ) {
+        BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
+
+        String passwordHash = bcrypt.encode(password);
+
+        userDAO.createUser(
+                name,
+                email,
+                phoneNumber,
+                birthday,
+                address,
+                passwordHash
+        );
     }
 }
