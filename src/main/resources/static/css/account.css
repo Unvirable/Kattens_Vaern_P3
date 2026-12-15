@@ -240,3 +240,140 @@
     color: var(--green);
     font-weight: 700;
 }
+
+/* ---------- Admin panel ---------- */
+.adminHome {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.adminHome[hidden],
+#adminList[hidden],
+#catFormCard[hidden],
+#newsFormCard[hidden],
+#appointmentFormCard[hidden],
+#userFormCard[hidden],
+#userPasswordField[hidden],
+#adminBack[hidden] { display: none; }
+
+/* Fieldset only groups the fields, so remove its default border */
+.adminFields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.adminBox h2 {
+    text-align: center;
+}
+
+.adminActions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.adminActions .accountButton {
+    margin-top: 0;
+    padding: 12px 6px;
+    font-size: 0.95rem;
+}
+
+/* Red button for delete */
+.accountButton.danger {
+    background: #b00020;
+    color: var(--white);
+}
+
+.accountButton.danger:hover {
+    background: #8c0019;
+}
+
+/* Search + list of items to pick */
+.adminSearch {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    background: var(--green-pale);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.adminSearch:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--green);
+}
+
+.pickList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.pickItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--green-pale);
+    border: none;
+    border-left: 6px solid var(--green);
+    border-radius: 14px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.pickItem:hover { background: var(--green-soft); }
+
+.pickItem strong { color: var(--green); font-size: 1rem; }
+.pickItem span { color: var(--muted); font-size: 0.85rem; }
+
+/* Selects and textareas look like the other inputs */
+.formField select,
+.formField textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--green-pale);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.formField textarea { resize: vertical; line-height: 1.5; }
+
+.formField select:focus,
+.formField textarea:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--green);
+}
+
+/* Read-only fields on the delete form */
+.formField input:disabled,
+.formField select:disabled,
+.formField textarea:disabled {
+    color: var(--ink);
+    opacity: 1;
+    background: var(--cream);
+}
+
+/* Locked dropdowns can't be opened, so hide their arrows */
+.formField select:disabled {
+    appearance: none;
+    -webkit-appearance: none;
+}

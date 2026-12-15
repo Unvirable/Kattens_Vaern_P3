@@ -6,6 +6,7 @@ import com.kattensvaern.database.models.enums.Timeslots;
 import com.kattensvaern.service.AppointmentsService;
 import com.kattensvaern.service.ProfileService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +20,8 @@ public class AppointmentsController {
     private final ProfileService profileService;
 
     private record BookingRequest(int catId, LocalDate date, Timeslots slot){}
+    private record AdminBookingRequest(int userId, int catId, LocalDate date, Timeslots slot){}
+    private record AdminUpdateRequest(LocalDate date, Timeslots slot){}
     public record SlotResponse(String slot, String label){}
 
     public AppointmentsController(AppointmentsService appointmentsService, ProfileService profileService){
@@ -45,5 +48,34 @@ public class AppointmentsController {
     public List<UsersAppointments> getUsersAppointments(Authentication authentication){
         int userId = profileService.findUserByEmail(authentication.getName());
         return appointmentsService.getUserAppointments(userId);
+    }
+
+    // Admin only (see SecurityConfig)
+    @GetMapping("/api/admin/appointments")
+    public List<Appointment> getAllAppointmentsWithNames(){
+        return appointmentsService.getAllAppointmentsWithNames();
+    }
+
+    @GetMapping("/api/admin/appointments/{id}")
+    public Appointment findAppointmentById(@PathVariable int id){
+        return appointmentsService.findAppointmentById(id);
+    }
+
+    @PostMapping("/api/admin/appointments")
+    public ResponseEntity<String> adminCreateAppointment(@RequestBody AdminBookingRequest request){
+        appointmentsService.adminCreateAppointment(request.userId(), request.catId(), request.date(), request.slot());
+        return ResponseEntity.status(HttpStatus.CREATED).body("Aftalen er oprettet");
+    }
+
+    @PutMapping("/api/admin/appointments/{id}")
+    public ResponseEntity<String> adminUpdateAppointment(@PathVariable int id, @RequestBody AdminUpdateRequest request){
+        appointmentsService.adminUpdateAppointment(id, request.date(), request.slot());
+        return ResponseEntity.ok("Aftalen er opdateret");
+    }
+
+    @DeleteMapping("/api/admin/appointments/{id}")
+    public ResponseEntity<String> deleteAppointment(@PathVariable int id){
+        appointmentsService.deleteAppointment(id);
+        return ResponseEntity.ok("Aftalen er slettet");
     }
 }

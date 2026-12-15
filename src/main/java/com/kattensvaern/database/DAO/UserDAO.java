@@ -5,6 +5,8 @@ import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.kattensvaern.database.models.UserProfile;
 
@@ -167,6 +169,144 @@ public class UserDAO {
 
         } catch (SQLException e) {
             throw new UserException("Failed to create user.", e);
+        }
+    }
+
+    public List<UserProfile> getAllProfiles() {
+
+        String sql = """
+            SELECT
+                u.user_id,
+                ui.name,
+                ui.email,
+                ui.phonenumber,
+                ui.birthday,
+                ui.address,
+                COALESCE(m.is_member, FALSE) AS is_member,
+                m.membership_number
+            FROM users u
+            JOIN userInfo ui ON u.user_id = ui.user_id
+            LEFT JOIN membership m ON u.user_id = m.user_id
+            ORDER BY ui.name
+            """;
+
+        List<UserProfile> users = new ArrayList<>();
+
+        try (Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                users.add(new UserProfile(
+                    rs.getInt("user_id"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getString("phonenumber"),
+                    rs.getObject("birthday", LocalDate.class),
+                    rs.getString("address"),
+                    rs.getBoolean("is_member"),
+                    rs.getString("membership_number")
+                ));
+            }
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to load users.", e);
+        }
+
+        return users;
+    }
+
+    public UserProfile findProfileById(int userId) {
+
+        String sql = """
+            SELECT
+                u.user_id,
+                ui.name,
+                ui.email,
+                ui.phonenumber,
+                ui.birthday,
+                ui.address,
+                COALESCE(m.is_member, FALSE) AS is_member,
+                m.membership_number
+            FROM users u
+            JOIN userInfo ui ON u.user_id = ui.user_id
+            LEFT JOIN membership m ON u.user_id = m.user_id
+            WHERE u.user_id = ?
+            """;
+
+        try (Connection conn = dataSource.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                if (rs.next()) {
+                    return new UserProfile(
+                        rs.getInt("user_id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("phonenumber"),
+                        rs.getObject("birthday", LocalDate.class),
+                        rs.getString("address"),
+                        rs.getBoolean("is_member"),
+                        rs.getString("membership_number")
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to load user by ID.", e);
+        }
+
+        return null;
+    }
+
+    // Only these five fields can be changed, never password or role
+    public void updateUserInfo(
+            int userId,
+            String name,
+            String email,
+            String phoneNumber,
+            LocalDate birthday,
+            String address
+    ) {
+
+        String sql = """
+            UPDATE userInfo
+            SET name = ?, email = ?, phonenumber = ?, birthday = ?, address = ?
+            WHERE user_id = ?
+            """;
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, name);
+            stmt.setString(2, email);
+            stmt.setString(3, phoneNumber);
+            stmt.setDate(4, Date.valueOf(birthday));
+            stmt.setString(5, address);
+            stmt.setInt(6, userId);
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to update user.", e);
+        }
+    }
+
+    public void deleteUser(int userId) {
+
+        String sql = "DELETE FROM users WHERE user_id = ?";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to delete user.", e);
         }
     }
 

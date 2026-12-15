@@ -33,8 +33,12 @@ public class AuthController {
                 && auth.isAuthenticated()
                 && !auth.getName().equals("anonymousUser");
 
+        boolean admin = loggedIn && auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
         return Map.of(
-                "loggedIn", loggedIn
+                "loggedIn", loggedIn,
+                "admin", admin
         );
     }
 

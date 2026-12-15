@@ -26,6 +26,15 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleCatException(CatCrudException e) {
         logger.error("Cat operation failed", e);
 
+        // 23503 = foreign key violation, e.g. deleting a cat that has an adoption record
+        if (e.getCause() instanceof SQLException sqlException
+                && "23503".equals(sqlException.getSQLState())) {
+
+            return ResponseEntity
+                    .status(HttpStatus.CONFLICT)
+                    .body("Katten kan ikke slettes, fordi den er adopteret.");
+        }
+
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body("En fejl er opstået. Handlingen blev ikke udført på katten.");
@@ -60,6 +69,23 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UserException.class)
     public ResponseEntity<String> handleUserException(UserException e) {
         logger.error("User operation failed", e);
+
+        if (e.getCause() instanceof SQLException sqlException) {
+
+            // 23505 = unique violation (e-mail or phone number already used)
+            if ("23505".equals(sqlException.getSQLState())) {
+                return ResponseEntity
+                        .status(HttpStatus.CONFLICT)
+                        .body("E-mail eller telefonnummer er allerede i brug.");
+            }
+
+            // 23503 = foreign key violation (user has adopted cats)
+            if ("23503".equals(sqlException.getSQLState())) {
+                return ResponseEntity
+                        .status(HttpStatus.CONFLICT)
+                        .body("Brugeren kan ikke slettes, fordi brugeren har adopteret en kat.");
+            }
+        }
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)

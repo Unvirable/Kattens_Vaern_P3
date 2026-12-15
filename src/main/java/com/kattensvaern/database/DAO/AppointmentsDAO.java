@@ -113,4 +113,95 @@ public class AppointmentsDAO {
         return appointments;
 
     }
+
+    public List<Appointment> getAllAppointmentsWithNames(){
+        List<Appointment> appointments = new ArrayList<>();
+
+        String sql = "SELECT a.appointment_id, a.user_id, a.cat_id, a.appointment_time, " +
+                "ui.name AS user_name, c.name AS cat_name, c.located_in " +
+                "FROM adoptionAppointments a JOIN cats c ON c.cat_id = a.cat_id " +
+                "JOIN userInfo ui ON ui.user_id = a.user_id ORDER BY a.appointment_time";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery()){
+            while(resultSet.next()){
+                appointments.add(new Appointment(
+                        resultSet.getInt("user_id"),
+                        resultSet.getInt("cat_id"),
+                        resultSet.getTimestamp("appointment_time").toLocalDateTime(),
+                        resultSet.getInt("appointment_id"),
+                        resultSet.getString("user_name"),
+                        resultSet.getString("cat_name"),
+                        Shelter.valueOf(resultSet.getString("located_in")).getLabel()
+                ));
+            }
+        } catch (SQLException e) {
+            throw new AppointmentException("Failed to fetch all appointments with names.", e);
+        }
+        return appointments;
+    }
+
+    public Appointment findAppointmentById(int appointmentId){
+        String sql = "SELECT a.appointment_id, a.user_id, a.cat_id, a.appointment_time, " +
+                "ui.name AS user_name, c.name AS cat_name, c.located_in " +
+                "FROM adoptionAppointments a JOIN cats c ON c.cat_id = a.cat_id " +
+                "JOIN userInfo ui ON ui.user_id = a.user_id WHERE a.appointment_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, appointmentId);
+
+            try(ResultSet resultSet = statement.executeQuery()){
+                if(resultSet.next()){
+                    return new Appointment(
+                            resultSet.getInt("user_id"),
+                            resultSet.getInt("cat_id"),
+                            resultSet.getTimestamp("appointment_time").toLocalDateTime(),
+                            resultSet.getInt("appointment_id"),
+                            resultSet.getString("user_name"),
+                            resultSet.getString("cat_name"),
+                            Shelter.valueOf(resultSet.getString("located_in")).getLabel()
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            throw new AppointmentException("Failed to find appointment by ID.", e);
+        }
+        return null;
+    }
+
+    public void updateAppointmentTime(int appointmentId, LocalDateTime appointmentTime){
+        String sql = "UPDATE adoptionAppointments SET appointment_time = ? WHERE appointment_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setTimestamp(1, Timestamp.valueOf(appointmentTime));
+            statement.setInt(2, appointmentId);
+
+            statement.executeUpdate();
+
+        } catch (SQLException e){
+            if("23505".equals(e.getSQLState())){
+                throw new AppointmentException("Katten er allerede booket den dag", e);
+            }
+            throw new AppointmentException("Failed to update appointment.", e);
+        }
+    }
+
+    public void deleteAppointment(int appointmentId){
+        String sql = "DELETE FROM adoptionAppointments WHERE appointment_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, appointmentId);
+            statement.executeUpdate();
+
+        } catch (SQLException e){
+            throw new AppointmentException("Failed to delete appointment.", e);
+        }
+    }
 }
