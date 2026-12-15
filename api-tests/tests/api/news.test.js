@@ -5,8 +5,10 @@ const baseUrl = process.env.API_BASE_URL || 'http://localhost:8080';
 const api = request(baseUrl);
 
 describe('News API', () => {
-    let agent;
-    let csrf;
+    let userAgent;
+    let adminAgent;
+    let usercsrf;
+    let admincsrf;
 
     const createTestArticle = (overrides = {}) => ({
         title: 'API test news article',
@@ -17,30 +19,52 @@ describe('News API', () => {
     });
 
     beforeAll(async () => {
-        agent = request.agent(baseUrl);
+        userAgent = request.agent(baseUrl);
+        adminAgent = request.agent(baseUrl);
 
-        const csrfResponse = await agent.get('/api/csrf');
+        const usercsrfResponse = await userAgent.get('/api/csrf');
+        const admincsrfResponse = await adminAgent.get('/api/csrf');
 
-        expect(csrfResponse.status).toBe(200);
-        csrf = csrfResponse.body;
+        expect(usercsrfResponse.status).toBe(200);
+        usercsrf = usercsrfResponse.body;
 
-        const loginResponse = await agent
+        expect(admincsrfResponse.status).toBe(200);
+        admincsrf = admincsrfResponse.body;
+
+        const userloginResponse = await userAgent
             .post('/login')
             .type('form')
             .send({
                 username: 'api.test@example.com',
                 password: 'testpassword',
-                [csrf.parameterName]: csrf.token
+                [usercsrf.parameterName]: usercsrf.token
             });
 
-        expect(loginResponse.status).toBe(302);
-        expect(loginResponse.headers.location)
+        expect(userloginResponse.status).toBe(302);
+        expect(userloginResponse.headers.location)
             .toContain('/html/newsPage.html');
 
-        const newCsrfResponse = await agent.get('/api/csrf');
+        const adminloginResponse = await adminAgent
+            .post('/login')
+            .type('form')
+            .send({
+                username: 'emma.nielsen@example.com',
+                password: 'AdminTest123!',
+                [admincsrf.parameterName]: admincsrf.token
+            });
 
-        expect(newCsrfResponse.status).toBe(200);
-        csrf = newCsrfResponse.body;
+        expect(adminloginResponse.status).toBe(302);
+        expect(adminloginResponse.headers.location)
+            .toContain('/html/newsPage.html');
+
+        const newUserCsrfResponse = await userAgent.get('/api/csrf');
+        const newAdminCsrfResponse = await adminAgent.get('/api/csrf');
+
+        expect(newUserCsrfResponse.status).toBe(200);
+        usercsrf = newUserCsrfResponse.body;
+
+        expect(newAdminCsrfResponse.status).toBe(200);
+        admincsrf = newAdminCsrfResponse.body;
     });
 
     describe('GET /api/news', () => {
@@ -73,7 +97,7 @@ describe('News API', () => {
 
     describe('GET /api/news/{id}', () => {
         test('should return an existing news article', async () => {
-            const response = await agent.get(`/api/news/1`);
+            const response = await userAgent.get(`/api/news/1`);
 
             expect(response.status).toBe(200);
             expect(response.body.id).toBe(1);
@@ -84,7 +108,7 @@ describe('News API', () => {
         });
 
         test('should return 404 for a nonexistent article', async () => {
-            const response = await agent.get('/api/news/999999');
+            const response = await userAgent.get('/api/news/999999');
 
             expect(response.status).toBe(404);
         });
@@ -94,25 +118,122 @@ describe('News API', () => {
         test('should create a news article', async () => {
             const article = createTestArticle();
 
-            const response = await agent
+            const createResponse = await adminAgent
                 .post('/api/news')
-                .set(csrf.headerName, csrf.token)
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(article);
 
-            expect(response.status).toBe(201);
+            expect(createResponse.status).toBe(201);
+
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeDefined();
+
+            const response = await api
+                .get(`/api/news/${newsId}`);
+
+            expect(response.status).toBe(200);
         });
 
-        test('should return an error when article data is invalid', async () => {
-            const article = {
-                title: '',
-                content: '',
-                date: '2026-12-02',
-                publishedBy: 'API Test'
-            };
+        test('should deny access when non-admin user tries to create a news article', async () => {
+            const article = createTestArticle();
 
-            const response = await agent
+            const createResponse = await userAgent
                 .post('/api/news')
-                .set(csrf.headerName, csrf.token)
+                .set(usercsrf.headerName, usercsrf.token)
+                .send(article);
+
+            expect(createResponse.status).toBe(403);
+
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeUndefined();
+        });
+
+        test('should return an error when creating an article with too long title', async () => {
+            const article= createTestArticle({
+                title: 'A'.repeat(256)
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with invalid date', async () => {
+            const article= createTestArticle({
+                date: 'INVALID_DATE'
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with too long publisher', async () => {
+            const article= createTestArticle({
+                publishedBy: 'A'.repeat(256)
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with missing title', async () => {
+            const article= createTestArticle({
+                title: ''
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with missing date', async () => {
+            const article= createTestArticle({
+                date: ''
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with missing publisher', async () => {
+            const article= createTestArticle({
+                publishedBy: ''
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(response.status).toBe(400);
+        });
+
+        test('should return an error when creating an article with missing content', async () => {
+            const article= createTestArticle({
+                content: ''
+            });
+
+            const response = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(article);
 
             expect(response.status).toBe(400);
@@ -122,39 +243,86 @@ describe('News API', () => {
     describe('PUT /api/news/{id}', () => {
         test('should update an existing news article', async () => {
             const article = createTestArticle({
-                title: 'Article to delete',
-                content: 'This article will be deleted by an API test.'
+                title: 'Article to update',
+                content: 'This article will be updated by an API test.'
             });
 
-            const createResponse = await agent
+            const createResponse = await adminAgent
                 .post('/api/news')
-                .set(csrf.headerName, csrf.token)
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(article);
 
             expect(createResponse.status).toBe(201);
-            console.log('Created article ID:', createResponse.body.id);
 
-            const articleId = createResponse.body.id;
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeDefined();
 
             const updatedArticle = createTestArticle({
                 title: 'Updated API test news article',
                 content: 'This article has been updated by an API test.'
             });
 
-            const response = await agent
-                .put(`/api/news/${articleId}`)
-                .set(csrf.headerName, csrf.token)
+            const updateResponse = await adminAgent
+                .put(`/api/news/${newsId}`)
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(updatedArticle);
 
+            expect(updateResponse.status).toBe(200);
+
+            const response = await api
+                .get(`/api/news/${newsId}`);
+
             expect(response.status).toBe(200);
+            expect(response.body).toHaveProperty('content');
+            expect(response.body).toHaveProperty('content', 'This article has been updated by an API test.');
+            expect(response.body).toHaveProperty('title');
+            expect(response.body).toHaveProperty('title', 'Updated API test news article');
+        });
+
+        test('should deny access when a non-admin user tries to update an existing news article', async () => {
+            const article = createTestArticle({
+                title: 'Article to update',
+                content: 'This article will be updated by an API test.'
+            });
+
+            const createResponse = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(createResponse.status).toBe(201);
+
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeDefined();
+
+            const updatedArticle = createTestArticle({
+                title: 'Updated API test news article',
+                content: 'This article has been updated by an API test.'
+            });
+
+            const updateResponse = await userAgent
+                .put(`/api/news/${newsId}`)
+                .set(usercsrf.headerName, usercsrf.token)
+                .send(updatedArticle);
+
+            expect(updateResponse.status).toBe(403);
+
+            const response = await api
+                .get(`/api/news/${newsId}`);
+
+            expect(response.status).toBe(200);
+            expect(article).toHaveProperty('content');
+            expect(article).toHaveProperty('content', 'This article will be updated by an API test.');
+            expect(article).toHaveProperty('title');
+            expect(article).toHaveProperty('title', 'Article to update');
         });
 
         test('should handle updating a nonexistent article', async () => {
             const article = createTestArticle();
 
-            const response = await agent
+            const response = await adminAgent
                 .put('/api/news/999999')
-                .set(csrf.headerName, csrf.token)
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(article);
 
             expect(response.status).toBe(404);
@@ -168,63 +336,62 @@ describe('News API', () => {
                 content: 'This article will be deleted by an API test.'
             });
 
-            const createResponse = await agent
+            const createResponse = await adminAgent
                 .post('/api/news')
-                .set(csrf.headerName, csrf.token)
+                .set(admincsrf.headerName, admincsrf.token)
                 .send(article);
 
             expect(createResponse.status).toBe(201);
 
-            const articleId = createResponse.body.id;
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeDefined();
 
-            const deleteResponse = await agent
-                .delete(`/api/news/${articleId}`)
-                .set(csrf.headerName, csrf.token);
+            const deleteResponse = await adminAgent
+                .delete(`/api/news/${newsId}`)
+                .set(admincsrf.headerName, admincsrf.token);
 
             expect(deleteResponse.status).toBe(200);
+
+            const response = await api
+                .get(`/api/news/${newsId}`);
+
+            expect(response.status).toBe(404);
+        });
+
+        test('should deny access when a non-admin user tries to delete an existing news article', async () => {
+            const article = createTestArticle({
+                title: 'Article to delete',
+                content: 'This article will be deleted by an API test.'
+            });
+
+            const createResponse = await adminAgent
+                .post('/api/news')
+                .set(admincsrf.headerName, admincsrf.token)
+                .send(article);
+
+            expect(createResponse.status).toBe(201);
+
+            let newsId = createResponse.body.id;
+            expect(newsId).toBeDefined();
+
+            const deleteResponse = await userAgent
+                .delete(`/api/news/${newsId}`)
+                .set(usercsrf.headerName, usercsrf.token);
+
+            expect(deleteResponse.status).toBe(403);
+
+            const response = await api
+                .get(`/api/news/${newsId}`)
+
+            expect(response.status).toBe(200);
         });
 
         test('should handle deleting a nonexistent article', async () => {
-            const response = await agent
+            const response = await adminAgent
                 .delete('/api/news/999999')
-                .set(csrf.headerName, csrf.token);
+                .set(admincsrf.headerName, admincsrf.token);
 
-            expect([200, 400, 404, 500]).toContain(response.status);
-        });
-
-
-        describe('PUT /api/news/{id} - DEBUG', () => {
-            test('should log request and full Jackson deserialization error', async () => {
-                const article = createTestArticle();
-
-                console.log('\n========== REQUEST DEBUG ==========');
-                console.log('Request URL:', '/api/news/999999');
-                console.log('Request JSON:', JSON.stringify(article, null, 2));
-                console.log('Article ID:', article.id);
-                console.log('Has ID property:', Object.hasOwn(article, 'id'));
-                console.log('Content-Type:', 'application/json');
-
-                const response = await agent
-                    .put('/api/news/999999')
-                    .set(csrf.headerName, csrf.token)
-                    .send(article);
-
-                console.log('\n========== RESPONSE DEBUG ==========');
-                console.log('Status:', response.status);
-                console.log('Response body:', JSON.stringify(response.body, null, 2));
-                console.log('Error message:', response.body.message);
-
-                if (response.body.trace) {
-                    console.log('\n========== FULL TRACE END ==========');
-                    console.log(response.body.trace.slice(-8000));
-                }
-
-                console.log('\n========== END DEBUG ==========\n');
-
-                // Temporary diagnostic assertion:
-                // Accept 404 (expected) or 400 (the error we're investigating).
-                expect([400, 404]).toContain(response.status);
-            });
+            expect(response.status).toBe(404);
         });
     });
 });

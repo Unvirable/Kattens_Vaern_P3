@@ -42,8 +42,6 @@ public class AuthController {
         );
     }
 
-
-
     @PostMapping("/signup")
     public ResponseEntity<?> signup(
             @RequestParam String name,
@@ -55,7 +53,6 @@ public class AuthController {
             @RequestParam String password,
             @RequestParam String confirmPassword
     ) {
-        System.out.println("SIGNUP REQUEST RECEIVED: " + email);
 
         if (!password.equals(confirmPassword)) {
             return ResponseEntity.badRequest().body("Passwords do not match");
@@ -66,8 +63,6 @@ public class AuthController {
         }
 
         try {
-            System.out.println("Creating user: " + email);
-
             profileService.registerUser(
                     name,
                     email,
@@ -76,8 +71,6 @@ public class AuthController {
                     address,
                     password
             );
-
-            System.out.println("USER CREATED SUCCESSFULLY: " + email);
 
             return ResponseEntity.ok("Signup successful");
 

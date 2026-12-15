@@ -29,6 +29,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/cats", "/api/news").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/cats/**", "/api/news/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/cats/**", "/api/news/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/news", "/api/news/**").permitAll()
                 // Only logged-in users can access their profile, protected API
                 .requestMatchers("/api/profile").authenticated()
                 // require login for cats, protected API

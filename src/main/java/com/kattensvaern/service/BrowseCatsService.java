@@ -57,13 +57,12 @@ public class BrowseCatsService {
         if (cat == null ||
             cat.getName() == null || cat.getName().isBlank() || cat.getName().length() > 50 ||
             cat.getBirthday() == null ||
-            cat.getGender() == null ||
-            cat.getCatType() == null ||
-            cat.getDescription() == null ||
-            cat.getDescription().isBlank() ||
-            cat.getLocatedIn() == null ||
-            cat.getAvailability() == null) {
-
+            cat.getGender() == null || cat.getGender().name().isBlank() ||
+            cat.getCatType() == null || cat.getCatType().name().isBlank() ||
+            cat.getDescription() == null || cat.getDescription().isBlank() || cat.getDescription().length() > 500 ||
+            cat.getLocatedIn() == null || cat.getLocatedIn().name().isBlank() ||
+            cat.getAvailability() == null || cat.getAvailability().name().isBlank())
+        {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Ugyldige katteoplysninger"
@@ -82,18 +81,15 @@ public class BrowseCatsService {
     public void updateCat(int catid, Cat cat) {
 
         if (catid <= 0 ||
-                cat == null ||
-                cat.getName() == null ||
-                cat.getName().isBlank() ||
-                cat.getName().length() > 50 ||
-                cat.getBirthday() == null ||
-            cat.getGender() == null ||
-            cat.getCatType() == null ||
-            cat.getLocatedIn() == null ||
-            cat.getDescription() == null ||
-            cat.getDescription().isBlank() ||
-            cat.getAvailability() == null) {
-
+            cat == null ||
+            cat.getName() == null || cat.getName().isBlank() || cat.getName().length() > 50 ||
+            cat.getBirthday() == null ||
+            cat.getGender() == null || cat.getGender().name().isBlank() ||
+            cat.getCatType() == null || cat.getCatType().name().isBlank() ||
+            cat.getDescription() == null || cat.getDescription().isBlank() || cat.getDescription().length() > 500 ||
+            cat.getLocatedIn() == null || cat.getLocatedIn().name().isBlank() ||
+            cat.getAvailability() == null || cat.getAvailability().name().isBlank())
+        {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Ugyldige katteoplysninger"

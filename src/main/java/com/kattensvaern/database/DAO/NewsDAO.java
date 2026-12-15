@@ -85,7 +85,6 @@ public class NewsDAO {
 
             stmt.executeUpdate();
 
-
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
                     article.setId(generatedKeys.getInt(1));
@@ -110,7 +109,6 @@ public class NewsDAO {
 
             stmt.executeUpdate();
 
-
         } catch (SQLException e) {
             throw new NewsCrudException("Failed to delete news.", e);
         }
@@ -130,8 +128,6 @@ public class NewsDAO {
 
 
             stmt.executeUpdate();
-
-
 
         } catch (SQLException e) {
             throw new NewsCrudException("Failed to update news.", e);
