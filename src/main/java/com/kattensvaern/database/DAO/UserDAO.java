@@ -159,11 +159,9 @@ public class UserDAO {
 
                 conn.commit();
 
-                System.out.println("USER CREATED SUCCESSFULLY!");
-                System.out.println("New user ID: " + userId);
-
             } catch (SQLException e) {
                 conn.rollback();
+                e.printStackTrace();
                 throw e;
             }
 

@@ -1,11 +1,7 @@
 
 async function setupSignupForm() {
-    console.log("1. SIGNUP.JS LOADED");
-
     try {
-        console.log("2. Checking authentication...");
         const authResponse = await fetch("/api/auth/status");
-        console.log("3. Auth response:", authResponse.status);
 
         if (authResponse.ok) {
             const authStatus = await authResponse.json();
@@ -16,7 +12,6 @@ async function setupSignupForm() {
             }
         }
 
-        console.log("4. Looking for signup form...");
         const form = document.querySelector("#signupForm");
 
         if (!form) {
@@ -31,14 +26,9 @@ async function setupSignupForm() {
             return;
         }
 
-        console.log("5. Signup form found.");
-
         submitButton.disabled = true;
 
-        console.log("6. Requesting CSRF token...");
         const response = await fetch("/api/csrf");
-
-        console.log("7. CSRF response:", response.status);
 
         if (!response.ok) {
             throw new Error("Could not retrieve CSRF token");
@@ -55,12 +45,8 @@ async function setupSignupForm() {
 
         submitButton.disabled = false;
 
-        console.log("8. Signup form initialized successfully.");
-
         form.addEventListener("submit", async function(event) {
             event.preventDefault();
-
-            console.log("9. SIGNUP FORM SUBMITTED");
 
             const password = document.querySelector("#password").value;
             const confirmPassword = document.querySelector("#confirmPassword").value;
@@ -73,14 +59,10 @@ async function setupSignupForm() {
             submitButton.disabled = true;
 
             try {
-                console.log("10. Sending signup request...");
-
                 const response = await fetch("/signup", {
                     method: "POST",
                     body: new FormData(form)
                 });
-
-                console.log("11. Signup response:", response.status);
 
                 if (response.ok) {
                     alert("Signup successful! Please log in.");

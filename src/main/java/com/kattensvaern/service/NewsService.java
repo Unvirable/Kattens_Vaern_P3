@@ -48,12 +48,15 @@ public class NewsService {
     public ResponseEntity<?> createNews(NewsArticle article) {
         if (article == null ||
             article.getTitle() == null ||
+            article.getTitle().length() > 200 ||
             article.getTitle().isBlank() ||
             article.getPublishedBy() == null ||
             article.getPublishedBy().isBlank() ||
+            article.getPublishedBy().length() > 200 ||
             article.getContent() == null ||
-            article.getContent().isBlank()) {
-
+            article.getContent().isBlank() ||
+            article.getDate() == null)
+        {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Ugyldig nyhed"
@@ -73,12 +76,15 @@ public class NewsService {
         if (id <= 0 ||
                 article == null ||
                 article.getTitle() == null ||
+                article.getTitle().length() > 200 ||
                 article.getTitle().isBlank() ||
                 article.getPublishedBy() == null ||
                 article.getPublishedBy().isBlank() ||
+                article.getPublishedBy().length() > 200 ||
                 article.getContent() == null ||
-                article.getContent().isBlank()) {
-
+                article.getContent().isBlank() ||
+                article.getDate() == null)
+        {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Ugyldige nyhedsoplysninger"
@@ -89,10 +95,7 @@ public class NewsService {
 
         findNewsById(id);
 
-
         newsDAO.UpdateNews(article);
-
-
     }
 
     public void deleteNews(int id) {
@@ -104,12 +107,8 @@ public class NewsService {
             );
         }
 
-
         findNewsById(id);
 
-
         newsDAO.DeleteNews(id);
-
-
     }
 }

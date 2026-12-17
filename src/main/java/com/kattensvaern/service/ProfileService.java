@@ -49,6 +49,8 @@ public class ProfileService {
     ) {
         BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
+        validateUserInfo(name, email, phoneNumber, birthday, address);
+
         String passwordHash = bcrypt.encode(password);
 
         userDAO.createUser(
