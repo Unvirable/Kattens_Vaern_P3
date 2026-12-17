@@ -271,7 +271,7 @@ describe('Auth API', () => {
                 });
 
             expect(response.status).toBe(400);
-            expect(response.text).toBe('Email is already registered');
+            expect(response.text).toBe('Phone number is already registered');
         });
 
         test('should reject a request with missing name', async () => {

@@ -62,6 +62,10 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Email is already registered");
         }
 
+        if (profileService.existsByPhone(phoneNumber)) {
+            return ResponseEntity.badRequest().body("Phone number is already registered");
+        }
+
         try {
             profileService.registerUser(
                     name,

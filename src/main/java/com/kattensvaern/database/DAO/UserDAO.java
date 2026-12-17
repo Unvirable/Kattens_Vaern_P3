@@ -54,6 +54,41 @@ public class UserDAO {
         return null;
     }
 
+    public UserCredentials findByPhone(String phone) {
+
+        String sql = """
+            SELECT u.user_id, u.user_type,
+                   u.password_hash, u.enabled, ui.email
+            FROM users u
+            JOIN userInfo ui ON u.user_id = ui.user_id
+            WHERE ui.phonenumber = ?
+            """;
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, phone);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                if (rs.next()) {
+                    return new UserCredentials(
+                            rs.getInt("user_id"),
+                            rs.getString("email"),
+                            rs.getString("password_hash"),
+                            rs.getString("user_type"),
+                            rs.getBoolean("enabled")
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new UserException("Failed to load user.", e);
+        }
+
+        return null;
+    }
+
     public UserProfile findProfileByEmail(String email) {
 
         String sql = """
