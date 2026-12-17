@@ -34,8 +34,24 @@ public class ProfileService {
         return user.id();
     }
 
+    public int findByPhone(String phone){
+        UserDAO.UserCredentials user = userDAO.findByPhone(phone);
+        if(user == null){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Brugeren findes ikke"
+            );
+        }
+        return user.id();
+    }
+
     public boolean existsByEmail(String email){
         UserDAO.UserCredentials user = userDAO.findByEmail(email);
+        return user != null;
+    }
+
+    public boolean existsByPhone(String phone){
+        UserDAO.UserCredentials user = userDAO.findByPhone(phone);
         return user != null;
     }
 
